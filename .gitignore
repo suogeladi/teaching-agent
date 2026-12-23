@@ -1,0 +1,33 @@
+# Python 缓存与测试产物
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 本地配置与密钥：只提交示例模板
+.env
+.env.*
+!.env.example
+
+# 日志与临时文件
+*.log
+logs/
+.tmp/
+pip-*/
+
+# 本地 IDE 配置
+.idea/
+*.iml
+.vscode/
+
+# Office 临时锁文件
+~$*

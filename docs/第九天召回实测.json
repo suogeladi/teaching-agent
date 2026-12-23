@@ -1,0 +1,130 @@
+{
+  "collection": "teaching_day3_58344ae416058237",
+  "model": "BAAI/bge-m3",
+  "cases": [
+    {
+      "question": "列表用负数下标 -1 会取到哪一项？",
+      "expected": [
+        0
+      ],
+      "scores": [
+        [
+          0,
+          0.6109
+        ],
+        [
+          1,
+          0.5218
+        ]
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "before_ok": true,
+      "after": [
+        0,
+        1
+      ],
+      "after_ok": true,
+      "answer": "列表用负数下标 -1 会取到最后一项。\n参考片段：python.md 第1页，偏移0；python.md 第1页，偏移98"
+    },
+    {
+      "question": "把 scores.append(95) 的返回值赋给 scores 会怎样？",
+      "expected": [
+        1
+      ],
+      "scores": [
+        [
+          1,
+          0.7373
+        ],
+        [
+          2,
+          0.6047
+        ]
+      ],
+      "before": [
+        1,
+        2
+      ],
+      "before_ok": true,
+      "after": [
+        1,
+        2
+      ],
+      "after_ok": true,
+      "answer": "append 会直接修改列表并返回 None，不能把它的返回值重新赋给 scores，所以把 scores.append(95) 的返回值赋给 scores 会引发错误，因为 None 不能赋值给 scores。\n参考片段：python.md 第1页，偏移98；python.md 第1页，偏移213"
+    },
+    {
+      "question": "用 extend 追加两个分数时会嵌套列表吗？",
+      "expected": [
+        2
+      ],
+      "scores": [
+        [
+          2,
+          0.7304
+        ],
+        [
+          1,
+          0.6428
+        ]
+      ],
+      "before": [
+        2,
+        1
+      ],
+      "before_ok": true,
+      "after": [
+        2
+      ],
+      "after_ok": true
+    },
+    {
+      "question": "给学号建索引对写入成本有什么影响？",
+      "expected": [
+        3
+      ],
+      "scores": [
+        [
+          3,
+          0.6278
+        ],
+        [
+          2,
+          0.4913
+        ]
+      ],
+      "before": [
+        3
+      ],
+      "before_ok": true,
+      "after": [
+        3
+      ],
+      "after_ok": true
+    },
+    {
+      "question": "Python 列表的 sort() 如何按倒序排序？",
+      "expected": [],
+      "scores": [
+        [
+          0,
+          0.6666
+        ],
+        [
+          1,
+          0.5768
+        ]
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "before_ok": false,
+      "after": [],
+      "after_ok": true
+    }
+  ]
+}

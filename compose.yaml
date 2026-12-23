@@ -1,0 +1,91 @@
+services:
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.19
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: 1000
+      ETCD_QUOTA_BACKEND_BYTES: 4294967296
+      ETCD_SNAPSHOT_COUNT: 50000
+    volumes:
+    - etcd:/etcd
+    command:
+    - etcd
+    - -name
+    - milvus-etcd
+    - -data-dir=/etcd
+    - -advertise-client-urls=http://etcd:2379
+    - -listen-client-urls=http://0.0.0.0:2379
+    - -listen-peer-urls=http://0.0.0.0:2380
+    healthcheck:
+      test:
+      - CMD
+      - etcdctl
+      - --endpoints=http://localhost:2379
+      - endpoint
+      - health
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+  minio:
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z
+    environment:
+      MINIO_ROOT_USER: teachingstore
+      MINIO_ROOT_PASSWORD: ${STORE_PASSWORD:?Set STORE_PASSWORD in .env}
+    volumes:
+    - minio:/minio_data
+    command: minio server /minio_data --console-address ":9001"
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:9000/minio/health/live
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  milvus:
+    image: milvusdb/milvus:v2.6.19
+    command:
+    - milvus
+    - run
+    - standalone
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+      MINIO_ACCESS_KEY_ID: teachingstore
+      MINIO_SECRET_ACCESS_KEY: ${STORE_PASSWORD:?Set STORE_PASSWORD in .env}
+    volumes:
+    - milvus:/var/lib/milvus
+    depends_on:
+      etcd:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:9091/healthz
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+    ports:
+    - 127.0.0.1:19530:19530
+    - 127.0.0.1:9091:9091
+volumes:
+  etcd: null
+  minio: null
+  milvus: null
