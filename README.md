@@ -1,6 +1,90 @@
 # teaching-agent（AI 教学助手）
 
+内置 [计算机课程资料库](data/courses/README.md) 共 464 篇，含 80 份课堂教案、56 份配套专题讲义、70 篇 rCore 教程与习题，以及原有 258 篇教材、练习与实验。在工作台用 @ 选择课程，或在「知识库」中按课程浏览。个人上传的资料仍单独保存在自建知识库。
+
+## 知课 AI 本地网页
+
+本机已安装依赖时，双击「启动知课.cmd」或运行以下命令。浏览器打开 [工作台](http://127.0.0.1:8000)。在启动终端用 Ctrl+C 停止服务。
+
+```powershell
+.\.venv\Scripts\python.exe workbench.py --open
+```
+
+新环境先按[部署手册](docs/部署与使用手册.md)准备 Python、.env、Milvus 和样例集合。安装 Node.js 22.12+，在根目录运行以下命令。修改前端后重新执行最后一条命令并刷新页面。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe course_import.py
+ollama pull bge-m3
+.\.venv\Scripts\python.exe course_vectors.py
+npm.cmd ci --prefix web
+npm.cmd run build --prefix web
+```
+
+网页只监听本机。首次启动会复制 outputs 顶层的 Markdown 样例到 .teaching/local.db。网页里的文档、对话和调用记录保存在此处。个人文件请上传到自建知识库，切片预览在本机进行，确认入库后将文本发给嵌入服务。问答和教学创作会发送问题和有关片段到配置的模型。接口密钥在项目 .env 中维护。
+
+### 在 Attu 管理内置教材
+
+启动 Milvus 后运行一次 `course_import.py`。脚本从 `data/courses` 导入 464 篇资料，逐条核对 3608 个切片后发布到 `default / builtin_courses`。已有同名集合时跳过导入。之后目录、阅读和检索均以数据库为准，修改本地文件或重启工作台不会覆盖数据库。
+
+在 Attu「数据」页按 `course == "操作系统"` 筛选操作系统课程，按 `file == "core/os/02-notes.md"` 查看单篇。每行是一个切片，`id` 唯一，`file` 是文档标识。同一篇的课程、标题（`source`）、类型（`kind`）和链接应保持一致，阅读顺序由 `page` 和 `start_index` 决定。刷新页面即可查看正文改动。删除或批量修改前请先备份数据库。
+
+### 内置教材语义检索
+
+内置教材使用本机 [Ollama 的 bge-m3](https://ollama.com/library/bge-m3)。新机器请先安装并启动 Ollama，按上面的命令下载模型并建立索引。默认模型目录中已安装 bge-m3 时，双击「启动知课.cmd」会在需要时启动本机 Ollama。直接运行 Python 时请先确认 Ollama 在 `127.0.0.1:11434` 运行。
+
+- 只在 `builtin_courses` 编辑教材。`builtin_courses_vectors` 通过相同的 `id` 关联切片，保存本机算出的 1024 维 `embedding`、课程和类型筛选字段以及内容校验值 `fingerprint`。
+- 在 Attu 增删或修改资料后，进入工作台「知识库」，选任一内置课程，点击「同步语义索引」。也可运行 `.\.venv\Scripts\python.exe course_vectors.py`。同步覆盖所有内置课程，只重算变更切片并清理失效向量。中断后可继续运行。原文变更后，旧向量会被跳过，BM25 会检索新正文。
+- 知识库检索、`/search`、`/knowledge` 和按教材创作共用两路检索。向量检索使用完整问题查找语义接近的片段，BM25 补充精确术语。同一篇资料只展示一条，最多返回四篇。界面显示匹配方式及余弦相似度，相似度不代表答案正确率。模型离线或索引尚未建立时仍可使用关键词检索。
+- 本机嵌入无需调用外部模型。自建库沿用 `.env` 嵌入服务，聊天与生成仍使用配置的对话服务。
+
+要在本机验证语义检索，可在 PowerShell 运行以下命令。测试直接查询已有索引，检查四道情境题的目标教材是否出现在前四篇中，并确认有向量匹配。
+
+```powershell
+$env:TEACHING_TEST_SEMANTIC = "1"
+.\.venv\Scripts\python.exe -m pytest tests/test_course_vectors.py -q
+```
+
 安徽工业大学软件工程企业项目实训项目。已覆盖模型调用、提示词模板、工具调用、结构化输出及文档向量检索。
+
+## v0.4.0　统一 Agent 与对话内文档生成
+
+继续使用「启动知课.cmd」或 `.\.venv\Scripts\python.exe workbench.py --open` 启动，访问 `http://127.0.0.1:8000/`。本版未改动 `.env` 读取方式，保留历史对话、课程空间、已有文档、模型切换、嵌入服务隔离、主题、双语和紧凑布局；SQLite 仅增量创建 `files` 表，不改动既有 `items` / `spaces` 数据。
+
+- **统一 Agent 入口**：工作台和智能问答共用 `POST /api/chat` 流式请求；移除「通用问答 / 知识库」选择器和关键词强制跳页。模型通过受限工具注册表调用工具，执行循环有最大步骤与每轮工具次数上限；参数由 Pydantic 严格校验，结果以工具消息回传，支持超时、停止、错误反馈、同轮去重缓存，以及不支持函数调用模型的 JSON 工具协议兼容路径。只注册白名单工具（MCP 的 `search_knowledge`、`ask_knowledge`、`calculate_grade` 与文档工具），不提供任意命令或任意路径读写。
+- **问答与资料选择**：普通聊天和知识问题直接回答，不自动检索；用户要求依据教材（或显式 `@` 引用知识库/文档/文件）时才选择资料并保留来源，无命中明确说明证据不足。课程空间绑定默认资料库，显式引用优先；资料和上传内容仅作为数据。保留 MCP 检索、问答、成绩计算，动态发现工具后按白名单调用；上下文按轮数和字符上限截断，可引用上一轮生成文件的访问 ID。
+- **真实文档生成**：支持 Word（DOCX）、PPT（PPTX）、Excel（XLSX）、PDF；复用原有教案、讲义、试卷、知识点生成逻辑，并支持通用 Word 文档。PPT 按主题、页数和教材生成封面、分节、案例、练习、总结页，16:9 统一版式并限制文字溢出；Excel 生成可编辑表格、公式、样式和成绩统计，可读取上传的 XLSX/CSV 成绩表，并把不可信公式样单元格强制按文本保存；PDF 支持文档生成及将已有 DOCX/PPTX/XLSX 转换为 PDF，自动检测本机 LibreOffice（`LIBREOFFICE_PATH` 可覆盖）。所有生成文件落盘前都会校验真实 ZIP/XML 结构或 PDF 内容，拒绝空文件、损坏文件和改后缀冒充。
+- **对话内操作**：输入框支持附件上传（DOCX/PPTX/XLSX/PDF/TXT/MD/CSV，最大 20 MB）、`@` 引用资料/文档/文件、`/` 快捷命令（`word`、`ppt`、`excel`、`pdf`、`lesson`、`lecture`、`quiz`、`knowledge`、`grade`、`search`）；显示真实阶段进度、失败原因、停止按钮、文件卡片与下载，同轮可返回多个文件。文件按会话与课程保存到 `.teaching/files/`，使用 32 位访问 ID 与数据库元数据下载，刷新后仍可获取；拒绝路径越界、覆盖原件与跨会话访问。未指定格式的教学文档默认 Word。保留教学创作、文档中心和工具中心入口，文档中心新增生成文件列表与 PDF 导出。
+- **依赖与 PDF 转换**：新增 `python-pptx==1.0.2`、`openpyxl==3.1.5`、`et-xmlfile==2.0.0`、`Pillow==13.0.0`、`XlsxWriter==3.3.7`；PDF 转换需要本机安装 LibreOffice（Windows 默认路径自动检测，也可通过 `LIBREOFFICE_PATH` 指定 `soffice.exe`）。
+
+相关新增代码：`agent/`（统一运行时、工具注册表、快捷命令与工具实现）、`artifact_store.py`（文件持久化与访问控制）、`generator/ppt.py`、`generator/excel.py`、`generator/pdf.py`、`generator/validation.py`、`generator/text_extract.py`、`generator/workspace.py`。按模块落盘后的复核命令：
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests\test_v04_documents.py tests\test_v04_agent.py -q
+npm.cmd run build --prefix web
+```
+
+上述定向测试使用临时目录、临时数据库、本地假模型与假 MCP 服务，不调用真实模型、不读取或输出 `.env` 与真实用户数据；其中 PDF 转换使用本机 LibreOffice 和临时文档。完整验收清单见 [docs/v0.4.0-checklist.md](docs/v0.4.0-checklist.md)。
+
+## v0.3.0　系统设置、共享模型选择与界面偏好
+
+继续使用「启动知课.cmd」或 `.\.venv\Scripts\python.exe workbench.py --open` 启动，访问 `http://127.0.0.1:8000/`。未提交和未跟踪的本地改动均保留，本版未改动 `.env` 读取方式和原有 CLI/知识库/教学创作/MCP 入口。
+
+- **系统设置**：侧栏本地教师上方新增带齿轮图标的「系统设置」，包含 API 服务、系统语言、外观设置、数据管理、关于系统。窄屏分类改为横向滚动标签。
+- **API 服务**：支持硅基流动、DeepSeek、OpenAI、Ollama、自定义 OpenAI 兼容地址；初次打开继承 `.env` 基线，密钥默认遮挡，可按需查看、隐藏、修改、保存；可获取模型列表、手填未列出的模型 ID、选择默认对话模型并测试连接（测试仅发送一次最小对话请求）。对话覆盖配置单独写入 `.teaching/web_settings.json`，每次智能问答开始时读取；嵌入、教材入库、教学创作、MCP 和 CLI 继续使用 `.env` 基线。切换服务商或地址后不会把旧密钥发往新地址，探测请求不跟随重定向；普通状态接口与导出配置均不含明文密钥，查看密钥需受 `X-Teaching` 保护的本机 POST 且禁用缓存。
+- **共享模型选择器**：工作台和智能问答输入框右下角、发送按钮左侧共用向上弹出的模型面板，支持搜索、按服务地址隔离的最近使用置顶、当前模型高亮、滚动、点击外部或 Esc 关闭和「管理模型」跳转；切换立即保存，失败回退并提示，刷新或重启保留，未发送输入和当前会话不被清空。
+- **系统语言**：默认简体中文，可切换 English，统一词典覆盖导航、页面、按钮、弹窗与提示，即时保存并更新页面标题和 `html lang`；用户内容、模型名称和原始资料不翻译，`Creation.kind` 等后端协议值仍使用原有中文枚举。
+- **外观设置**：浅色/深色/跟随系统预览卡片与右上角快捷开关同步；提供星云紫 `#6C5CE7`（默认）、天空蓝、翡翠绿、活力橙、玫瑰红、石墨灰六种主题色，统一 CSS 变量应用到按钮、选中态、图标、焦点和模型面板；全局字号 10/11/12/14（默认）/16/18 px 与实时预览；五个界面开关（启动展开侧栏、最近对话、最近文档、工作台快捷工具、界面动画）默认开启，即时保存；「恢复默认外观」只重置外观偏好。
+- **数据管理**：分别清空对话或文档记录，显示范围与数量并二次确认，按 `kind` 删除且不影响 `outputs` 原文件、知识库或其他类型记录；SQLite `user_version` 首次导入标记避免重启后重新导入已清空记录。支持带版本号的 JSON 配置导出/导入（仅白名单非敏感字段，导入前校验并确认覆盖范围，失败保留原配置，不把已有密钥绑定到新地址）和带二次确认的「恢复默认设置」（保留 `.env`、对话、文档和知识库）。
+- **关于系统**：显示知课 AI、v0.3.0 和从本地 Git origin 提取、去除凭据后的公开 GitHub 链接（无法确认时显示未配置）；展示 API、Milvus、MCP 的未检查/检查中/正常/失败状态，支持一键诊断，单项失败不影响其他项，诊断不发起付费生成。
+
+相关新增代码：根目录 `web_settings.py`（设置持久化、模型探测、导入导出校验与 GitHub 地址解析）、`web/src/i18n.ts`、`web/src/prefs.ts`、`web/src/settings.ts`、`web/src/components/ModelPicker.vue`、`Settings*.vue`。前端仍使用 `npm.cmd run build --prefix web` 构建。定向验证可运行：
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests\test_web_settings.py tests\test_workbench_v03.py -q
+```
+
+这两组测试只使用临时目录和本机模拟 HTTP 服务，不调用真实模型、不读取或输出真实密钥；真实服务商、真实 Milvus/MCP 诊断及浏览器桌面/窄屏交互需在正常环境补充验证。
 
 ## 第九天　部署、异常处理和质量评测
 
@@ -82,6 +166,10 @@
 | langchain-milvus | 0.4.0 | LangChain 向量库集成 |
 | python-dotenv | 1.2.4 | `.env` 配置读取 |
 | pytest | 9.2.0 | 自动化测试 |
+| python-pptx | 1.0.2 | 可编辑 PPTX 生成 |
+| openpyxl | 3.1.5 | 可编辑 XLSX、公式与样式 |
+| Pillow / XlsxWriter | 13.0.0 / 3.3.7 | python-pptx 依赖 |
+| LibreOffice | 本机安装版本 | DOCX/PPTX/XLSX 转 PDF（非 pip 依赖） |
 | pip | 26.3.1 | 依赖安装（仅升级了虚拟环境内的 pip） |
 | Milvus | 2.6.19 | 本机已部署的向量数据库 |
 
@@ -100,6 +188,7 @@ teaching-agent/
 ├── pytest.ini
 ├── main.py                   # 最小 LLM 调用入口
 ├── config.py                 # .env / 环境变量统一配置
+├── web_settings.py           # 网页问答覆盖配置、模型探测、导入导出校验
 ├── prompts.py                # PromptTemplate 与 ChatPromptTemplate
 ├── llm.py                    # ChatOpenAI、Embedding 与 LCEL 辅助函数
 ├── examples/
@@ -108,11 +197,18 @@ teaching-agent/
 │   ├── llm_demo.py           # ChatOpenAI.invoke() 演示
 │   ├── milvus_demo.py        # PyMilvus 原生接入演示
 │   └── langchain_milvus_demo.py # LangChain + Milvus 集成演示
+├── agent/                    # v0.4.0 统一 Agent、工具注册表、命令与文档工具
+├── artifact_store.py         # v0.4.0 文件持久化、访问 ID 与格式校验
+├── generator/                # Word / PPT / Excel / PDF 生成与校验
 ├── tests/
 │   ├── __init__.py
 │   ├── test_prompt.py        # 模板与 LCEL 离线测试
 │   ├── test_llm.py           # 配置与真实 LLM 测试
-│   └── test_milvus.py        # Milvus 接入与清理测试
+│   ├── test_milvus.py        # Milvus 接入与清理测试
+│   ├── test_web_settings.py  # v0.3.0 设置隔离与模拟服务测试
+│   ├── test_workbench_v03.py # v0.3.0 设置/数据接口与诊断隔离测试
+│   ├── test_v04_documents.py # v0.4.0 Excel/PPT/PDF 模拟验证
+│   └── test_v04_agent.py     # v0.4.0 统一 Agent 与对话文件操作验证
 └── docs/
     ├── 第一天学习记录.md
     ├── 环境配置说明.md
@@ -163,7 +259,7 @@ LLM_TIMEOUT=30
 | `OPENAI_API_KEY` | 调用真实 LLM / Embedding 时必需 | 无默认值，禁止写入源码或提交 |
 | `OPENAI_BASE_URL` | 可选 | 留空使用 OpenAI 官方地址；也可填兼容服务地址 |
 | `OPENAI_MODEL` | 可选 | 留空默认 `gpt-4o-mini`，可通过环境变量切换 |
-| `OPENAI_EMBEDDING_MODEL` | 可选 | 仅 `--real-embeddings` 使用；留空只用离线模拟向量 |
+| `OPENAI_EMBEDDING_MODEL` | 可选 | 自建库、命令行入库及 `--real-embeddings` 使用。内置教材使用本机 BGE-M3 |
 | `LLM_TEMPERATURE` | 可选 | 默认 `0.2`，允许 0 到 2 |
 | `LLM_TIMEOUT` | 可选 | 默认 `30` 秒，必须大于 0 |
 | `MILVUS_URI` | 可选 | 默认 `http://localhost:19530` |
@@ -236,3 +332,21 @@ Milvus 在线；它只操作随机命名的临时集合，并在用例中验证�
 | `Milvus` 连接失败或超时 | 访问 `http://localhost:9091/healthz`，检查 Docker 是否运行、`MILVUS_URI` 是否为 `http://localhost:19530`；不要重建或清空数据库。 |
 | `langchain-milvus` 首次写入报 `multiple values for keyword argument 'timeout'` | 当前 0.4.0 与 pymilvus 3.0.5 组合的已知现象；示例没有给 `Milvus(...)` 传 `timeout`，并已在注释中说明。 |
 | 离线检索分数不高或排序不像“语义理解” | 默认是关键词计数 + 字符二元组哈希的模拟向量，只用于验证集成流程；真实语义效果需在 Key 可用后运行 `--real-embeddings`。 |
+## 教学文档制作与修订
+
+工作台可以直接描述要求，也可以用快捷命令。教学创作页的「制作计划」可在请求模型之前检查题量、分值或时长。题量和时间建议使用中文或阿拉伯数字，教学要求中未结构化的部分由模型执行。
+
+- `/quiz 计算机网络 TCP 周测，10 道选择题每题 3 分，5 道判断题每题 2 分，3 道简答题每题 20 分，满分 100 分`。选择题默认单选。要求「学生卷」可隐藏参考答案及来源。每批最多 6 题，单份最多 100 题。内容校验失败时只重试当前批次一次，可能增加模型用量。
+- `/lesson TCP 三次握手，45 分钟，4 个教学环节`。教学创作页可给各环节自定义标题并逐行填写分钟数，如「导入（5分钟）」「演示（25分钟）」「练习（15分钟）」。不指定环节时长时平均分配，余数分给前几个环节。
+- `/lecture Python 列表，3 章，含随堂练习`。讲义支持自定义章节名称与顺序。教案和讲义支持 1 至 20 个环节或章节。
+- `/grade 85 90`。平时占 30%，期末占 70%，两项均为 0 至 100 分。也可输入 `/grade 期末90 平时85`。
+- `/excel 成绩统计`。上传或引用一份 UTF-8 CSV 或 XLSX，首个非空行为表头，最多 1000 条数据、30 列。XLSX 读取当前活动工作表。平时和期末两列请填数值，导出后可核对实际读取行数。生成样表时请明确写“示例”或“模板”。
+- `/knowledge 栈的特点是什么？`。优先使用当前引用的文档和上传资料。严格问答及依教材撰写的通用 Word、PDF 正文会检查来源编号，仍需核对引用内容。
+
+“重新生成”会沿用上一轮的课程、附件和引用，保留输入框中的新草稿。原件失效或旧会话缺少必要的引用标识时，原回答不变，请重新上传或选择资料后发送。
+
+在教学创作页「保存为教学模板」中填写名称保存，按类型复用。模板存放于当前浏览器的本地存储，包含制作要求、学段、课程、结构与选项，不保存本次主题。请勿在模板中保存敏感信息。
+
+新生成的教学 Word 和直接生成的教学 PDF 可在文件卡片预览底稿。文档中心支持 Markdown 与实时预览并排编辑，可另存副本，或在编辑框选中片段、填写指令后点「AI 修改」。未选中时将发送整篇草稿给当前配置的对话模型。采纳、保存后从文档页重新导出，原始附件不会被覆盖。手工和 AI 修订不自动重新组卷，请复核题号与答案。
+
+教学创作页按所选资料生成。对话中明确要求依据教材或引用资料时限制依据范围，普通创作允许模型结合通用知识。程序检查数量、必填项、选择题选项、明显重复、模板顺序与引用编号，不能替代教师对知识点、答案和难度的审校。旧版命令行教学示例仍使用原有生成流程。

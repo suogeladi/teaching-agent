@@ -1,0 +1,25 @@
+<svg viewBox="0 0 420 138" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="top" x2=".8" y2=".6"><stop stop-color="#e5deff"/><stop offset=".55" stop-color="#b4a2ff"/><stop offset="1" stop-color="#8972fe"/></linearGradient>
+<linearGradient id="wing" x2=".75" y2=".9"><stop stop-color="#fbfbff"/><stop offset=".36" stop-color="#c3b9ff"/><stop offset=".72" stop-color="#7965ff"/><stop offset="1" stop-color="#5b46f8"/></linearGradient>
+<linearGradient id="fold" x2=".3" y2="1"><stop stop-color="#9589ff"/><stop offset="1" stop-color="#4132cf"/></linearGradient>
+<filter id="shadow" x="-60%" y="-60%" width="220%" height="240%"><feGaussianBlur stdDeviation="8"/></filter>
+<path id="spark" d="M0 -12 Q1 -1 10 0 Q1 1 0 12 Q-1 1 -10 0 Q-1 -1 0 -12"/>
+</defs>
+<ellipse cx="215" cy="119" rx="45" ry="5" opacity=".25" fill="#7760ff" filter="url(#shadow)"/>
+<path d="M18 84 C63 130 146 105 124 76 C104 50 72 95 116 107 C143 114 170 98 187 82" fill="none" stroke="#a699fa" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 6"/>
+<g transform="translate(4 -2) rotate(-6 210 65)" stroke-linejoin="round">
+<path d="M140 49 277 17 192 74Z" fill="url(#top)" stroke="#afa0ff" stroke-width="1.4"/>
+<path d="M192 74 277 17 192 107Z" fill="url(#fold)"/>
+<path d="M192 107 206 77 226 88Z" fill="#4133bc"/>
+<path d="M206 77 277 17 241 112Z" fill="url(#wing)" stroke="#9181fa" stroke-width="1.5"/>
+<path d="M142 49 276 17 206 77" fill="none" stroke="#fff" stroke-width="1.5" opacity=".85"/>
+<path d="M193 74 266 24" stroke="#e5ddff" stroke-width="1.5"/>
+</g>
+<use href="#spark" transform="translate(147 28) scale(.78)" fill="#967dff"/>
+<use href="#spark" transform="translate(294 77) scale(1.18)" fill="#8266ff"/>
+<use href="#spark" transform="translate(319 55) scale(.57)" fill="#ffbd59"/>
+<use href="#spark" transform="translate(169 76) scale(.45)" fill="#ffbe54"/>
+<circle cx="90" cy="47" r="3" fill="#c1b7fc"/><circle cx="267" cy="103" r="2.6" fill="#bfa8ff"/>
+<path d="M324 95q32-17 68-11" stroke="#d2ccff" stroke-width="1.6" stroke-dasharray="3 7" fill="none"/>
+</svg>

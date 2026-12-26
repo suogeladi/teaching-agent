@@ -79,6 +79,8 @@ def export(md, destination):
             level = node["attrs"]["level"] - 1
             p = doc.add_heading("", level)
             inline(p, children)
+            if level == 1 and p.text.strip() == "参考答案":
+                p.paragraph_format.page_break_before = True
             if level == 0:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             references = p.text.strip() == "参考来源"

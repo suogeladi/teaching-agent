@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from typing import Any
+from urllib.parse import urlsplit
 
+import httpx
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import Runnable
@@ -15,7 +17,7 @@ from prompts import build_chat_prompt
 MINIMAL_SYSTEM_MESSAGE = "你是一名耐心、严谨的 AI 教学助手，请使用清晰的中文回答。"
 
 
-def create_chat_model(settings: Settings) -> ChatOpenAI:
+def create_chat_model(settings: Settings, *, follow_redirects: bool = True) -> ChatOpenAI:
     """根据环境变量配置创建 ChatOpenAI；缺少 API Key 时立即给出中文提示。"""
     api_key = settings.require_openai_api_key()
     kwargs: dict[str, Any] = {
@@ -27,6 +29,19 @@ def create_chat_model(settings: Settings) -> ChatOpenAI:
     }
     if settings.openai_base_url:
         kwargs["base_url"] = settings.openai_base_url
+    if not follow_redirects:
+        # 避免把已绑定的密钥随 3xx 重定向带到另一个地址。
+        try:
+            host = (urlsplit(settings.openai_base_url or "").hostname or "").lower()
+        except ValueError:
+            host = ""
+        trust_env = host not in ("127.0.0.1", "localhost", "::1")
+        kwargs["http_client"] = httpx.Client(
+            follow_redirects=False, timeout=settings.llm_timeout, trust_env=trust_env
+        )
+        kwargs["http_async_client"] = httpx.AsyncClient(
+            follow_redirects=False, timeout=settings.llm_timeout, trust_env=trust_env
+        )
     return ChatOpenAI(**kwargs)
 
 

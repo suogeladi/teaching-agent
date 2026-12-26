@@ -9,10 +9,12 @@ from runtime_errors import UserError
 
 
 @asynccontextmanager
-async def connect():
+async def connect(collection=None):
     keys = ("OPENAI_API_KEY", "OPENAI_MODEL", "OPENAI_BASE_URL", "OPENAI_EMBEDDING_MODEL",
             "MILVUS_URI", "MILVUS_TOKEN", "TEACHING_COLLECTION", "LLM_TIMEOUT", "LLM_TEMPERATURE")
     env = {k: os.environ[k] for k in keys if k in os.environ}
+    if collection:
+        env["TEACHING_COLLECTION"] = collection
     params = StdioServerParameters(
         command=sys.executable, args=["-m", "mcp_service.server"],
         cwd=str(Path(__file__).resolve().parents[1]),

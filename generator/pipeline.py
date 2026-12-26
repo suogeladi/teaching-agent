@@ -65,13 +65,20 @@ async def build(topic, count, web, cache=None):
         return await build_with_session(session, topic, count, web, cache)
 
 
-async def build_with_session(session, topic, count, web, cache):
+async def build_with_session(session, topic, count, web, cache, *, guidance="", progress=None,
+                             include_sources=True, practice=True, model=None,
+                             tool_caller=None, extra_chunks=None):
+    caller = tool_caller or call
+    extra = list(extra_chunks or [])
+
     async def search(query):
-        return (await call(session, "search_knowledge", {"question": query}))["chunks"]
+        chunks = (await caller(session, "search_knowledge", {"question": query}))["chunks"]
+        return [*extra, *chunks]
 
     refs = evidence(await search(topic), web)
-    settings = load_settings()
-    chain = create_chat_model(settings).bind(
+    settings = None if model is not None else load_settings()
+    chat_model = model if model is not None else create_chat_model(settings)
+    chain = chat_model.bind(
         response_format={"type": "json_object"}, temperature=0.1
     ) | JsonOutputParser()
 
@@ -84,11 +91,12 @@ async def build_with_session(session, topic, count, web, cache):
              "若版本不同或来源矛盾，不得混写，返回 {\"conflict\":true}。"
              "输出单个 JSON 对象，字段用于标准 Markdown。正文可用反引号标注代码，"
              "不要自行添加章节标题、编号、来源链接或引用。资料不足则返回空对象。"),
-            ("human", f"主题：{topic}\n资料：\n{material}\n任务：{instruction}"),
+            ("human", f"主题：{topic}\n教学要求：{guidance}\n资料：\n{material}\n任务：{instruction}"),
         ]
         if cache:
             cache.mkdir(parents=True, exist_ok=True)
-            key = json.dumps([settings.openai_model, settings.openai_base_url, messages])
+            cache_settings = load_settings() if settings is None else settings
+            key = json.dumps([cache_settings.openai_model, cache_settings.openai_base_url, messages])
             path = cache / (sha256(key.encode()).hexdigest() + ".json")
             if path.is_file():
                 return schema.model_validate_json(path.read_bytes())
@@ -109,13 +117,16 @@ async def build_with_session(session, topic, count, web, cache):
             tmp.replace(path)
         return value
 
+    if progress:
+        await progress("正在生成大纲")
     outline = await generate(
         f"拟定 {count} 个互不重复的章节。intro 是一句引言，chapters 是仅含章节名的字符串数组，"
         "summary 是一句结论。只返回这三个字段。", Outline, refs)
     skills = read_skills()
     chapters = []
     for title in outline.chapters:
-        print("生成章节", title, flush=True)
+        if progress:
+            await progress(f"正在生成第 {len(chapters)+1}/{count} 章　{title}")
         current = evidence(await search(f"{topic} {title}"), web)
         refs.update(current)
         chapter = await generate(
@@ -128,10 +139,10 @@ async def build_with_session(session, topic, count, web, cache):
             "共六个字符串，以及 sources（本章实际依据的资料编号整数数组）。"
             "不同示例独立，不臆测变量初值。示例程序请用 Markdown 围栏代码块。", Chapter, current)
         chapters.append(chapter)
-    return render(topic, outline, chapters, list(refs))
+    return render(topic, outline, chapters, list(refs), include_sources, practice)
 
 
-def render(topic, outline, chapters, refs):
+def render(topic, outline, chapters, refs, include_sources=True, practice=True):
     used = list(dict.fromkeys(i for c in chapters for i in c.sources))
     bibliography = [f"[{n}] {refs[i-1]}" for n, i in enumerate(used, 1)]
     reading = [ref for i, ref in enumerate(refs, 1)
@@ -149,9 +160,11 @@ def render(topic, outline, chapters, refs):
             if kind == "试卷":
                 parts.append(f"**第 {n} 题**　{question}")
                 continue
-            parts.append(f"## {n}. {title} {cite}")
+            parts.append(f"## {n}. {title}" + (f" {cite}" if include_sources else ""))
             if kind == "讲义":
-                parts += [c.explanation, c.example, f"**随堂练习**　{question}"]
+                parts += [c.explanation, c.example]
+                if practice:
+                    parts.append(f"**随堂练习**　{question}")
             else:
                 parts += [f"**教学活动**　{c.activity}", c.example,
                           f"**检查理解**　{question}", f"**评价依据**　{c.answer}"]
@@ -159,11 +172,12 @@ def render(topic, outline, chapters, refs):
             parts.append("## 参考答案")
             for n, c in enumerate(chapters, 1):
                 cite = "".join(f"[{used.index(i)+1}]" for i in dict.fromkeys(c.sources))
-                parts.append(f"**第 {n} 题**　{c.answer} {cite}")
+                parts.append(f"**第 {n} 题**　{c.answer}" + (f" {cite}" if include_sources else ""))
         else:
             parts += ["## 结论", outline.summary]
-        parts += ["## 参考来源", *bibliography]
-        if reading:
+        if include_sources:
+            parts += ["## 参考来源", *bibliography]
+        if reading and include_sources:
             parts += ["**延伸阅读**　" + ref for ref in reading]
         output[kind] = "\n\n".join(parts) + "\n"
     return output

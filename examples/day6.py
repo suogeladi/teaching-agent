@@ -47,11 +47,12 @@ def route(task):
     return matches[0]
 
 
-async def generate(session, skill, topic):
+async def generate(session, skill, topic, model=None, tool_caller=None):
     topic = topic.strip()
     if not topic:
         raise ValueError("请输入章节或主题。")
-    chunks = (await call(session, "search_knowledge", {"question": topic}))["chunks"]
+    caller = tool_caller or call
+    chunks = (await caller(session, "search_knowledge", {"question": topic}))["chunks"]
     if not chunks:
         return FALLBACK
     sections = skill["metadata"]["sections"].split("|")
@@ -70,7 +71,7 @@ async def generate(session, skill, topic):
         "仅输出 JSON，保留键名，替换占位内容。不要写标题、编号、分值或来源。\n"
         + json.dumps(template, ensure_ascii=False)
     )
-    model = create_chat_model(load_settings())
+    model = model if model is not None else create_chat_model(load_settings())
     response = await model.bind(response_format={"type": "json_object"}).ainvoke([
         ("system", system), ("human", f"主题：{topic}\n资料：\n{context}")])
     try:

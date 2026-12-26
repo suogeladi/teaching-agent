@@ -1,0 +1,2898 @@
+[
+  {
+    "base": "builtin_discrete",
+    "source": "讲义 · 离散数学 · 命题逻辑与逆否命题",
+    "file": "core/discrete/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_discrete",
+    "source": "教案 · 离散数学 · 命题逻辑与逆否命题",
+    "file": "core/discrete/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_discrete",
+    "source": "讲义 · 离散数学 · 集合与容斥原理",
+    "file": "core/discrete/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_discrete",
+    "source": "教案 · 离散数学 · 集合与容斥原理",
+    "file": "core/discrete/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_discrete",
+    "source": "讲义 · 离散数学 · 等价关系与等价类",
+    "file": "core/discrete/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_discrete",
+    "source": "教案 · 离散数学 · 等价关系与等价类",
+    "file": "core/discrete/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_discrete",
+    "source": "讲义 · 离散数学 · 图论与握手定理",
+    "file": "core/discrete/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_discrete",
+    "source": "教案 · 离散数学 · 图论与握手定理",
+    "file": "core/discrete/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_cprog",
+    "source": "讲义 · C 语言程序设计 · 整数除法与类型转换",
+    "file": "core/cprog/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_cprog",
+    "source": "教案 · C 语言程序设计 · 整数除法与类型转换",
+    "file": "core/cprog/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_cprog",
+    "source": "讲义 · C 语言程序设计 · 数组下标与循环边界",
+    "file": "core/cprog/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_cprog",
+    "source": "教案 · C 语言程序设计 · 数组下标与循环边界",
+    "file": "core/cprog/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_cprog",
+    "source": "讲义 · C 语言程序设计 · 指针与函数传参",
+    "file": "core/cprog/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_cprog",
+    "source": "教案 · C 语言程序设计 · 指针与函数传参",
+    "file": "core/cprog/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_cprog",
+    "source": "讲义 · C 语言程序设计 · 字符串与终止符",
+    "file": "core/cprog/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_cprog",
+    "source": "教案 · C 语言程序设计 · 字符串与终止符",
+    "file": "core/cprog/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_ds",
+    "source": "讲义 · 数据结构 · 栈与括号匹配",
+    "file": "core/ds/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_ds",
+    "source": "教案 · 数据结构 · 栈与括号匹配",
+    "file": "core/ds/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_ds",
+    "source": "讲义 · 数据结构 · 循环队列与取模",
+    "file": "core/ds/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_ds",
+    "source": "教案 · 数据结构 · 循环队列与取模",
+    "file": "core/ds/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_ds",
+    "source": "讲义 · 数据结构 · 二叉树的前序中序后序遍历",
+    "file": "core/ds/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_ds",
+    "source": "教案 · 数据结构 · 二叉树的前序中序后序遍历",
+    "file": "core/ds/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_ds",
+    "source": "讲义 · 数据结构 · 哈希表与线性探测",
+    "file": "core/ds/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_ds",
+    "source": "教案 · 数据结构 · 哈希表与线性探测",
+    "file": "core/ds/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_oop",
+    "source": "讲义 · 面向对象程序设计 · 封装与类的不变量",
+    "file": "core/oop/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_oop",
+    "source": "教案 · 面向对象程序设计 · 封装与类的不变量",
+    "file": "core/oop/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_oop",
+    "source": "讲义 · 面向对象程序设计 · 继承与多态动态绑定",
+    "file": "core/oop/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_oop",
+    "source": "教案 · 面向对象程序设计 · 继承与多态动态绑定",
+    "file": "core/oop/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_oop",
+    "source": "讲义 · 面向对象程序设计 · 接口与组合",
+    "file": "core/oop/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_oop",
+    "source": "教案 · 面向对象程序设计 · 接口与组合",
+    "file": "core/oop/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_oop",
+    "source": "讲义 · 面向对象程序设计 · 异常处理与资源关闭",
+    "file": "core/oop/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_oop",
+    "source": "教案 · 面向对象程序设计 · 异常处理与资源关闭",
+    "file": "core/oop/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_logic",
+    "source": "讲义 · 数字逻辑 · 布尔代数与德摩根定律",
+    "file": "core/logic/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_logic",
+    "source": "教案 · 数字逻辑 · 布尔代数与德摩根定律",
+    "file": "core/logic/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_logic",
+    "source": "讲义 · 数字逻辑 · 全加器与进位",
+    "file": "core/logic/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_logic",
+    "source": "教案 · 数字逻辑 · 全加器与进位",
+    "file": "core/logic/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_logic",
+    "source": "讲义 · 数字逻辑 · D 触发器与时序图",
+    "file": "core/logic/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_logic",
+    "source": "教案 · 数字逻辑 · D 触发器与时序图",
+    "file": "core/logic/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_logic",
+    "source": "讲义 · 数字逻辑 · 有限状态机与序列检测",
+    "file": "core/logic/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_logic",
+    "source": "教案 · 数字逻辑 · 有限状态机与序列检测",
+    "file": "core/logic/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_arch",
+    "source": "讲义 · 计算机组成原理 · 二进制补码与溢出",
+    "file": "core/arch/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_arch",
+    "source": "教案 · 计算机组成原理 · 二进制补码与溢出",
+    "file": "core/arch/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_arch",
+    "source": "讲义 · 计算机组成原理 · Cache 高速缓存与直接映射",
+    "file": "core/arch/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_arch",
+    "source": "教案 · 计算机组成原理 · Cache 高速缓存与直接映射",
+    "file": "core/arch/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_arch",
+    "source": "讲义 · 计算机组成原理 · 指令流水线与数据冒险",
+    "file": "core/arch/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_arch",
+    "source": "教案 · 计算机组成原理 · 指令流水线与数据冒险",
+    "file": "core/arch/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_arch",
+    "source": "讲义 · 计算机组成原理 · CPU 性能与时钟周期 CPI",
+    "file": "core/arch/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_arch",
+    "source": "教案 · 计算机组成原理 · CPU 性能与时钟周期 CPI",
+    "file": "core/arch/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_os",
+    "source": "讲义 · 操作系统 · 进程调度与时间片轮转 RR",
+    "file": "core/os/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_os",
+    "source": "教案 · 操作系统 · 进程调度与时间片轮转 RR",
+    "file": "core/os/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_os",
+    "source": "讲义 · 操作系统 · 死锁的四个必要条件与预防",
+    "file": "core/os/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_os",
+    "source": "教案 · 操作系统 · 死锁的四个必要条件与预防",
+    "file": "core/os/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_os",
+    "source": "讲义 · 操作系统 · 虚拟内存与分页地址转换",
+    "file": "core/os/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_os",
+    "source": "教案 · 操作系统 · 虚拟内存与分页地址转换",
+    "file": "core/os/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_os",
+    "source": "讲义 · 操作系统 · 页面置换 FIFO 与 LRU",
+    "file": "core/os/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_os",
+    "source": "教案 · 操作系统 · 页面置换 FIFO 与 LRU",
+    "file": "core/os/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_db",
+    "source": "讲义 · 数据库原理与应用 · SQL 左连接与空值 LEFT JOIN",
+    "file": "core/db/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_db",
+    "source": "教案 · 数据库原理与应用 · SQL 左连接与空值 LEFT JOIN",
+    "file": "core/db/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_db",
+    "source": "讲义 · 数据库原理与应用 · 数据库范式与函数依赖",
+    "file": "core/db/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_db",
+    "source": "教案 · 数据库原理与应用 · 数据库范式与函数依赖",
+    "file": "core/db/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_db",
+    "source": "讲义 · 数据库原理与应用 · 事务隔离与脏读 ACID",
+    "file": "core/db/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_db",
+    "source": "教案 · 数据库原理与应用 · 事务隔离与脏读 ACID",
+    "file": "core/db/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_db",
+    "source": "讲义 · 数据库原理与应用 · B+ 树索引与范围查询",
+    "file": "core/db/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_db",
+    "source": "教案 · 数据库原理与应用 · B+ 树索引与范围查询",
+    "file": "core/db/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_net",
+    "source": "讲义 · 计算机网络 · TCP 三次握手与序列号",
+    "file": "core/net/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_net",
+    "source": "教案 · 计算机网络 · TCP 三次握手与序列号",
+    "file": "core/net/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_net",
+    "source": "讲义 · 计算机网络 · IP 子网划分与子网掩码",
+    "file": "core/net/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_net",
+    "source": "教案 · 计算机网络 · IP 子网划分与子网掩码",
+    "file": "core/net/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_net",
+    "source": "讲义 · 计算机网络 · DNS 域名解析与缓存",
+    "file": "core/net/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_net",
+    "source": "教案 · 计算机网络 · DNS 域名解析与缓存",
+    "file": "core/net/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_net",
+    "source": "讲义 · 计算机网络 · 带宽与传输时延",
+    "file": "core/net/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_net",
+    "source": "教案 · 计算机网络 · 带宽与传输时延",
+    "file": "core/net/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_embedded",
+    "source": "讲义 · 嵌入式系统 · GPIO 与位掩码",
+    "file": "core/embedded/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_embedded",
+    "source": "教案 · 嵌入式系统 · GPIO 与位掩码",
+    "file": "core/embedded/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_embedded",
+    "source": "讲义 · 嵌入式系统 · 定时器与预分频",
+    "file": "core/embedded/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_embedded",
+    "source": "教案 · 嵌入式系统 · 定时器与预分频",
+    "file": "core/embedded/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_embedded",
+    "source": "讲义 · 嵌入式系统 · PWM 脉宽调制与占空比",
+    "file": "core/embedded/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_embedded",
+    "source": "教案 · 嵌入式系统 · PWM 脉宽调制与占空比",
+    "file": "core/embedded/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_embedded",
+    "source": "讲义 · 嵌入式系统 · 中断与轮询",
+    "file": "core/embedded/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_embedded",
+    "source": "教案 · 嵌入式系统 · 中断与轮询",
+    "file": "core/embedded/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_linux",
+    "source": "讲义 · Linux 系统内核分析 · 系统调用与用户态内核态",
+    "file": "core/linux/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_linux",
+    "source": "教案 · Linux 系统内核分析 · 系统调用与用户态内核态",
+    "file": "core/linux/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_linux",
+    "source": "讲义 · Linux 系统内核分析 · fork 与写时复制 COW",
+    "file": "core/linux/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_linux",
+    "source": "教案 · Linux 系统内核分析 · fork 与写时复制 COW",
+    "file": "core/linux/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_linux",
+    "source": "讲义 · Linux 系统内核分析 · 文件描述符与共享偏移量",
+    "file": "core/linux/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_linux",
+    "source": "教案 · Linux 系统内核分析 · 文件描述符与共享偏移量",
+    "file": "core/linux/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_linux",
+    "source": "讲义 · Linux 系统内核分析 · 虚拟文件系统 VFS 与硬链接",
+    "file": "core/linux/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_linux",
+    "source": "教案 · Linux 系统内核分析 · 虚拟文件系统 VFS 与硬链接",
+    "file": "core/linux/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_compiler",
+    "source": "讲义 · 编译原理 · 词法分析与最长匹配",
+    "file": "core/compiler/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_compiler",
+    "source": "教案 · 编译原理 · 词法分析与最长匹配",
+    "file": "core/compiler/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_compiler",
+    "source": "讲义 · 编译原理 · 语法分析与运算符优先级",
+    "file": "core/compiler/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_compiler",
+    "source": "教案 · 编译原理 · 语法分析与运算符优先级",
+    "file": "core/compiler/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_compiler",
+    "source": "讲义 · 编译原理 · FIRST 集与 FOLLOW 集",
+    "file": "core/compiler/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_compiler",
+    "source": "教案 · 编译原理 · FIRST 集与 FOLLOW 集",
+    "file": "core/compiler/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_compiler",
+    "source": "讲义 · 编译原理 · 中间代码与公共子表达式消除",
+    "file": "core/compiler/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_compiler",
+    "source": "教案 · 编译原理 · 中间代码与公共子表达式消除",
+    "file": "core/compiler/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_algo",
+    "source": "讲义 · 算法设计与分析 · 二分查找与区间不变量",
+    "file": "core/algo/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_algo",
+    "source": "教案 · 算法设计与分析 · 二分查找与区间不变量",
+    "file": "core/algo/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_algo",
+    "source": "讲义 · 算法设计与分析 · 归并排序与时间复杂度",
+    "file": "core/algo/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_algo",
+    "source": "教案 · 算法设计与分析 · 归并排序与时间复杂度",
+    "file": "core/algo/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_algo",
+    "source": "讲义 · 算法设计与分析 · 动态规划与 0/1 背包",
+    "file": "core/algo/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_algo",
+    "source": "教案 · 算法设计与分析 · 动态规划与 0/1 背包",
+    "file": "core/algo/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_algo",
+    "source": "讲义 · 算法设计与分析 · Dijkstra 单源最短路径",
+    "file": "core/algo/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_algo",
+    "source": "教案 · 算法设计与分析 · Dijkstra 单源最短路径",
+    "file": "core/algo/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_se",
+    "source": "讲义 · 软件工程 · 需求分析与验收标准",
+    "file": "core/se/01-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_se",
+    "source": "教案 · 软件工程 · 需求分析与验收标准",
+    "file": "core/se/01-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_se",
+    "source": "讲义 · 软件工程 · 软件设计与高内聚低耦合",
+    "file": "core/se/02-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_se",
+    "source": "教案 · 软件工程 · 软件设计与高内聚低耦合",
+    "file": "core/se/02-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_se",
+    "source": "讲义 · 软件工程 · 软件测试与边界值分析",
+    "file": "core/se/03-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_se",
+    "source": "教案 · 软件工程 · 软件测试与边界值分析",
+    "file": "core/se/03-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_se",
+    "source": "讲义 · 软件工程 · 项目管理与关键路径",
+    "file": "core/se/04-notes.md",
+    "url": null,
+    "kind": "讲义"
+  },
+  {
+    "base": "builtin_se",
+    "source": "教案 · 软件工程 · 项目管理与关键路径",
+    "file": "core/se/04-lesson.md",
+    "url": null,
+    "kind": "教案"
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · Python 列表 append 和 extend",
+    "file": "plans/01.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · Python 列表切片",
+    "file": "plans/02.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · Python 字典与计数",
+    "file": "plans/03.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · Python 函数与可变默认参数",
+    "file": "plans/04.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 数据库事务与回滚",
+    "file": "plans/05.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 数据库索引与查询计划",
+    "file": "plans/06.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · SQL 连接与分组",
+    "file": "plans/07.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 关系数据库范式",
+    "file": "plans/08.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · HTML 表单与无障碍",
+    "file": "plans/09.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · CSS 盒模型",
+    "file": "plans/10.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · JavaScript 数组与循环",
+    "file": "plans/11.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · JavaScript 异步请求",
+    "file": "plans/12.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 数据清洗与缺失值",
+    "file": "plans/13.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 数据可视化与图表选择",
+    "file": "plans/14.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 机器学习训练集与测试集",
+    "file": "plans/15.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 线性回归与残差",
+    "file": "plans/16.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 分类模型精确率与召回率",
+    "file": "plans/17.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · K-Means 聚类",
+    "file": "plans/18.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 感知机与线性分类",
+    "file": "plans/19.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 卷积神经网络与图像卷积",
+    "file": "plans/20.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · 向量嵌入与语义检索",
+    "file": "plans/21.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · RAG 检索增强生成",
+    "file": "plans/22.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · Rust 所有权与借用",
+    "file": "plans/23.md",
+    "url": null
+  },
+  {
+    "base": "builtin_plans",
+    "source": "教案 · Rust Result 与错误处理",
+    "file": "plans/24.md",
+    "url": null
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 人工智能简介",
+    "file": "ai/1-Intro.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/1-Intro/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 知识表示与专家系统",
+    "file": "ai/2-Symbolic.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/2-Symbolic/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 神经网络简介",
+    "file": "ai/3-NeuralNetworks.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/3-NeuralNetworks/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 神经网络入门：感知机",
+    "file": "ai/3-NeuralNetworks_03-Perceptron.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/3-NeuralNetworks/03-Perceptron/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 使用感知器进行多类别分类",
+    "file": "ai/3-NeuralNetworks_03-Perceptron_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/3-NeuralNetworks/03-Perceptron/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 神经网络简介：多层感知机",
+    "file": "ai/3-NeuralNetworks_04-OwnFramework.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/3-NeuralNetworks/04-OwnFramework/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 使用我们自己的框架进行MNIST分类",
+    "file": "ai/3-NeuralNetworks_04-OwnFramework_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/3-NeuralNetworks/04-OwnFramework/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 神经网络框架",
+    "file": "ai/3-NeuralNetworks_05-Frameworks.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/3-NeuralNetworks/05-Frameworks/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 使用 PyTorch/TensorFlow 进行分类",
+    "file": "ai/3-NeuralNetworks_05-Frameworks_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/3-NeuralNetworks/05-Frameworks/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 计算机视觉",
+    "file": "ai/4-ComputerVision.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 计算机视觉简介",
+    "file": "ai/4-ComputerVision_06-IntroCV.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/06-IntroCV/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 使用光流检测运动",
+    "file": "ai/4-ComputerVision_06-IntroCV_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/06-IntroCV/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 卷积神经网络",
+    "file": "ai/4-ComputerVision_07-ConvNets.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/07-ConvNets/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 宠物面部分类",
+    "file": "ai/4-ComputerVision_07-ConvNets_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/07-ConvNets/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 预训练网络与迁移学习",
+    "file": "ai/4-ComputerVision_08-TransferLearning.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/08-TransferLearning/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 使用迁移学习对牛津宠物进行分类",
+    "file": "ai/4-ComputerVision_08-TransferLearning_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/08-TransferLearning/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 自动编码器",
+    "file": "ai/4-ComputerVision_09-Autoencoders.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/09-Autoencoders/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 生成对抗网络",
+    "file": "ai/4-ComputerVision_10-GANs.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/10-GANs/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 目标检测",
+    "file": "ai/4-ComputerVision_11-ObjectDetection.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/11-ObjectDetection/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 使用好莱坞头部数据集进行头部检测",
+    "file": "ai/4-ComputerVision_11-ObjectDetection_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/11-ObjectDetection/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 分割",
+    "file": "ai/4-ComputerVision_12-Segmentation.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/12-Segmentation/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 人体分割",
+    "file": "ai/4-ComputerVision_12-Segmentation_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/4-ComputerVision/12-Segmentation/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 自然语言处理",
+    "file": "ai/5-NLP.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 将文本表示为张量",
+    "file": "ai/5-NLP_13-TextRep.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/13-TextRep/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 练习 · 文本表示笔记本练习",
+    "file": "ai/5-NLP_13-TextRep_assignment.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/13-TextRep/assignment.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 嵌入",
+    "file": "ai/5-NLP_14-Embeddings.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/14-Embeddings/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 练习 · 词嵌入笔记本练习",
+    "file": "ai/5-NLP_14-Embeddings_assignment.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/14-Embeddings/assignment.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 语言建模",
+    "file": "ai/5-NLP_15-LanguageModeling.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/15-LanguageModeling/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 训练 Skip-Gram 模型",
+    "file": "ai/5-NLP_15-LanguageModeling_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/15-LanguageModeling/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 循环神经网络",
+    "file": "ai/5-NLP_16-RNN.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/16-RNN/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 练习 · 循环神经网络笔记本练习",
+    "file": "ai/5-NLP_16-RNN_assignment.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/16-RNN/assignment.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 生成网络",
+    "file": "ai/5-NLP_17-GenerativeNetworks.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/17-GenerativeNetworks/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 使用 RNN 进行词级文本生成",
+    "file": "ai/5-NLP_17-GenerativeNetworks_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/17-GenerativeNetworks/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 注意机制与Transformer",
+    "file": "ai/5-NLP_18-Transformers.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/18-Transformers/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 练习 · 作业：Transformers",
+    "file": "ai/5-NLP_18-Transformers_assignment.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/18-Transformers/assignment.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 命名实体识别",
+    "file": "ai/5-NLP_19-NER.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/19-NER/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 命名实体识别 (NER)",
+    "file": "ai/5-NLP_19-NER_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/19-NER/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 预训练大型语言模型",
+    "file": "ai/5-NLP_20-LangModels.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/5-NLP/20-LangModels/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 遗传算法",
+    "file": "ai/6-Other_21-GeneticAlgorithms.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/6-Other/21-GeneticAlgorithms/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 深度强化学习",
+    "file": "ai/6-Other_22-DeepRL.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/6-Other/22-DeepRL/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 实验 · 环境",
+    "file": "ai/6-Other_22-DeepRL_lab.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/6-Other/22-DeepRL/lab/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 多智能体系统",
+    "file": "ai/6-Other_23-MultiagentSystems.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/6-Other/23-MultiagentSystems/README.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 练习 · NetLogo 作业",
+    "file": "ai/6-Other_23-MultiagentSystems_assignment.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/6-Other/23-MultiagentSystems/assignment.md"
+  },
+  {
+    "base": "builtin_ai",
+    "source": "人工智能 · 教材 · 伦理与负责任的人工智能",
+    "file": "ai/7-Ethics.md",
+    "url": "https://github.com/microsoft/AI-For-Beginners/blob/46ee499a1a394a39e0dede586361d477fa982d25/translations/zh-CN/lessons/7-Ethics/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 定义数据科学",
+    "file": "data/1-Introduction_01-defining-data-science.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/1-Introduction/01-defining-data-science/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 作业：数据科学场景",
+    "file": "data/1-Introduction_01-defining-data-science_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/1-Introduction/01-defining-data-science/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 数据伦理简介",
+    "file": "data/1-Introduction_02-ethics.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/1-Introduction/02-ethics/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 撰写数据伦理案例研究",
+    "file": "data/1-Introduction_02-ethics_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/1-Introduction/02-ethics/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 定义数据",
+    "file": "data/1-Introduction_03-defining-data.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/1-Introduction/03-defining-data/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 数据集分类",
+    "file": "data/1-Introduction_03-defining-data_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/1-Introduction/03-defining-data/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 统计与概率简要介绍",
+    "file": "data/1-Introduction_04-stats-and-probability.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/1-Introduction/04-stats-and-probability/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 小型糖尿病研究",
+    "file": "data/1-Introduction_04-stats-and-probability_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/1-Introduction/04-stats-and-probability/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 使用数据：关系型数据库",
+    "file": "data/2-Working-With-Data_05-relational-databases.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/2-Working-With-Data/05-relational-databases/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 显示机场数据",
+    "file": "data/2-Working-With-Data_05-relational-databases_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/2-Working-With-Data/05-relational-databases/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 使用数据：非关系型数据",
+    "file": "data/2-Working-With-Data_06-non-relational.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/2-Working-With-Data/06-non-relational/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 苏打利润",
+    "file": "data/2-Working-With-Data_06-non-relational_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/2-Working-With-Data/06-non-relational/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 数据处理：Python 与 Pandas 库",
+    "file": "data/2-Working-With-Data_07-python.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/2-Working-With-Data/07-python/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · Python数据处理作业",
+    "file": "data/2-Working-With-Data_07-python_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/2-Working-With-Data/07-python/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 数据处理：数据准备",
+    "file": "data/2-Working-With-Data_08-data-preparation.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/2-Working-With-Data/08-data-preparation/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 评估表单数据",
+    "file": "data/2-Working-With-Data_08-data-preparation_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/2-Working-With-Data/08-data-preparation/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 可视化数量",
+    "file": "data/3-Data-Visualization_09-visualization-quantities.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/3-Data-Visualization/09-visualization-quantities/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 折线图、散点图和柱状图",
+    "file": "data/3-Data-Visualization_09-visualization-quantities_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/3-Data-Visualization/09-visualization-quantities/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 可视化分布",
+    "file": "data/3-Data-Visualization_10-visualization-distributions.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/3-Data-Visualization/10-visualization-distributions/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 运用你的技能",
+    "file": "data/3-Data-Visualization_10-visualization-distributions_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/3-Data-Visualization/10-visualization-distributions/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 可视化比例",
+    "file": "data/3-Data-Visualization_11-visualization-proportions.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/3-Data-Visualization/11-visualization-proportions/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 在 Excel 中试一试",
+    "file": "data/3-Data-Visualization_11-visualization-proportions_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/3-Data-Visualization/11-visualization-proportions/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 可视化关系：关于蜂蜜的一切 🍯",
+    "file": "data/3-Data-Visualization_12-visualization-relationships.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/3-Data-Visualization/12-visualization-relationships/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 探索蜂巢",
+    "file": "data/3-Data-Visualization_12-visualization-relationships_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/3-Data-Visualization/12-visualization-relationships/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 制作有意义的数据可视化",
+    "file": "data/3-Data-Visualization_13-meaningful-visualizations.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/3-Data-Visualization/13-meaningful-visualizations/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 构建你自己的自定义可视化",
+    "file": "data/3-Data-Visualization_13-meaningful-visualizations_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/3-Data-Visualization/13-meaningful-visualizations/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 数据科学生命周期简介",
+    "file": "data/4-Data-Science-Lifecycle_14-Introduction.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/4-Data-Science-Lifecycle/14-Introduction/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 评估数据集",
+    "file": "data/4-Data-Science-Lifecycle_14-Introduction_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/4-Data-Science-Lifecycle/14-Introduction/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 数据科学生命周期：分析",
+    "file": "data/4-Data-Science-Lifecycle_15-analyzing.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/4-Data-Science-Lifecycle/15-analyzing/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 探索答案",
+    "file": "data/4-Data-Science-Lifecycle_15-analyzing_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/4-Data-Science-Lifecycle/15-analyzing/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 数据科学生命周期：沟通",
+    "file": "data/4-Data-Science-Lifecycle_16-communication.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/4-Data-Science-Lifecycle/16-communication/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 讲述一个故事",
+    "file": "data/4-Data-Science-Lifecycle_16-communication_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/4-Data-Science-Lifecycle/16-communication/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 云端数据科学简介",
+    "file": "data/5-Data-Science-In-Cloud_17-Introduction.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/5-Data-Science-In-Cloud/17-Introduction/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 市场调研",
+    "file": "data/5-Data-Science-In-Cloud_17-Introduction_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/5-Data-Science-In-Cloud/17-Introduction/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 云端数据科学：低代码/无代码方式",
+    "file": "data/5-Data-Science-In-Cloud_18-Low-Code.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/5-Data-Science-In-Cloud/18-Low-Code/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 在 Azure ML 上进行低代码/无代码数据科学项目",
+    "file": "data/5-Data-Science-In-Cloud_18-Low-Code_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/5-Data-Science-In-Cloud/18-Low-Code/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 云中的数据科学：使用 \"Azure ML SDK\"",
+    "file": "data/5-Data-Science-In-Cloud_19-Azure.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/5-Data-Science-In-Cloud/19-Azure/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 使用 Azure ML SDK 的数据科学项目",
+    "file": "data/5-Data-Science-In-Cloud_19-Azure_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/5-Data-Science-In-Cloud/19-Azure/assignment.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 教材 · 数据科学在现实世界中的应用",
+    "file": "data/6-Data-Science-In-Wild_20-Real-World-Examples.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/6-Data-Science-In-Wild/20-Real-World-Examples/README.md"
+  },
+  {
+    "base": "builtin_data",
+    "source": "数据科学 · 练习 · 探索行星计算机数据集",
+    "file": "data/6-Data-Science-In-Wild_20-Real-World-Examples_assignment.md",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/644fce30889ced7576f678a36f5ccb9e5fe6aa50/translations/zh-CN/6-Data-Science-In-Wild/20-Real-World-Examples/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 机器学习简介",
+    "file": "ml/1-Introduction_1-intro-to-ML.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/1-Introduction/1-intro-to-ML/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 快速开始",
+    "file": "ml/1-Introduction_1-intro-to-ML_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/1-Introduction/1-intro-to-ML/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 机器学习的历史",
+    "file": "ml/1-Introduction_2-history-of-ML.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/1-Introduction/2-history-of-ML/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 创建时间轴",
+    "file": "ml/1-Introduction_2-history-of-ML_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/1-Introduction/2-history-of-ML/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 构建具有负责任人工智能的机器学习解决方案",
+    "file": "ml/1-Introduction_3-fairness.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/1-Introduction/3-fairness/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 探索负责任的 AI 工具箱",
+    "file": "ml/1-Introduction_3-fairness_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/1-Introduction/3-fairness/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 机器学习技术",
+    "file": "ml/1-Introduction_4-techniques-of-ML.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/1-Introduction/4-techniques-of-ML/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 采访数据科学家",
+    "file": "ml/1-Introduction_4-techniques-of-ML_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/1-Introduction/4-techniques-of-ML/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 使用 Python 和 Scikit-learn 入门回归模型",
+    "file": "ml/2-Regression_1-Tools.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/2-Regression/1-Tools/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 使用 Scikit-learn 进行回归分析",
+    "file": "ml/2-Regression_1-Tools_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/2-Regression/1-Tools/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 使用 Scikit-learn 构建回归模型：准备和可视化数据",
+    "file": "ml/2-Regression_2-Data.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/2-Regression/2-Data/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 探索可视化",
+    "file": "ml/2-Regression_2-Data_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/2-Regression/2-Data/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 使用 Scikit-learn 构建回归模型：四种回归方法",
+    "file": "ml/2-Regression_3-Linear.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/2-Regression/3-Linear/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 创建回归模型",
+    "file": "ml/2-Regression_3-Linear_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/2-Regression/3-Linear/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 逻辑回归用于预测类别",
+    "file": "ml/2-Regression_4-Logistic.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/2-Regression/4-Logistic/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 重试一些回归",
+    "file": "ml/2-Regression_4-Logistic_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/2-Regression/4-Logistic/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 构建一个使用机器学习模型的网页应用",
+    "file": "ml/3-Web-App_1-Web-App.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/3-Web-App/1-Web-App/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 尝试不同的模型",
+    "file": "ml/3-Web-App_1-Web-App_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/3-Web-App/1-Web-App/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 分类简介",
+    "file": "ml/4-Classification_1-Introduction.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/4-Classification/1-Introduction/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 探索分类方法",
+    "file": "ml/4-Classification_1-Introduction_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/4-Classification/1-Introduction/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · Cuisine classifiers 1",
+    "file": "ml/4-Classification_2-Classifiers-1.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/4-Classification/2-Classifiers-1/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 研究求解器",
+    "file": "ml/4-Classification_2-Classifiers-1_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/4-Classification/2-Classifiers-1/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · Cuisine classifiers 2",
+    "file": "ml/4-Classification_3-Classifiers-2.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/4-Classification/3-Classifiers-2/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 参数探索",
+    "file": "ml/4-Classification_3-Classifiers-2_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/4-Classification/3-Classifiers-2/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 构建一个美食推荐网页应用",
+    "file": "ml/4-Classification_4-Applied.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/4-Classification/4-Applied/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 构建推荐系统",
+    "file": "ml/4-Classification_4-Applied_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/4-Classification/4-Applied/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 聚类介绍",
+    "file": "ml/5-Clustering_1-Visualize.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/5-Clustering/1-Visualize/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 研究其他用于聚类的可视化方法",
+    "file": "ml/5-Clustering_1-Visualize_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/5-Clustering/1-Visualize/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · K-Means 聚类",
+    "file": "ml/5-Clustering_2-K-Means.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/5-Clustering/2-K-Means/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 尝试不同的聚类方法",
+    "file": "ml/5-Clustering_2-K-Means_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/5-Clustering/2-K-Means/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 自然语言处理简介",
+    "file": "ml/6-NLP_1-Introduction-to-NLP.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/6-NLP/1-Introduction-to-NLP/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 寻找一个机器人",
+    "file": "ml/6-NLP_1-Introduction-to-NLP_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/6-NLP/1-Introduction-to-NLP/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 常见的自然语言处理任务和技术",
+    "file": "ml/6-NLP_2-Tasks.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/6-NLP/2-Tasks/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 让机器人回应",
+    "file": "ml/6-NLP_2-Tasks_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/6-NLP/2-Tasks/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 使用机器学习进行翻译和情感分析",
+    "file": "ml/6-NLP_3-Translation-Sentiment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/6-NLP/3-Translation-Sentiment/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 诗意的许可",
+    "file": "ml/6-NLP_3-Translation-Sentiment_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/6-NLP/3-Translation-Sentiment/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 使用酒店评论进行情感分析 - 数据处理",
+    "file": "ml/6-NLP_4-Hotel-Reviews-1.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/6-NLP/4-Hotel-Reviews-1/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · NLTK",
+    "file": "ml/6-NLP_4-Hotel-Reviews-1_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/6-NLP/4-Hotel-Reviews-1/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 使用酒店评论进行情感分析",
+    "file": "ml/6-NLP_5-Hotel-Reviews-2.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/6-NLP/5-Hotel-Reviews-2/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 尝试不同的数据集",
+    "file": "ml/6-NLP_5-Hotel-Reviews-2_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/6-NLP/5-Hotel-Reviews-2/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 时间序列预测简介",
+    "file": "ml/7-TimeSeries_1-Introduction.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/7-TimeSeries/1-Introduction/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 可视化更多时间序列",
+    "file": "ml/7-TimeSeries_1-Introduction_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/7-TimeSeries/1-Introduction/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 使用 ARIMA 进行时间序列预测",
+    "file": "ml/7-TimeSeries_2-ARIMA.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/7-TimeSeries/2-ARIMA/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 一个新的ARIMA模型",
+    "file": "ml/7-TimeSeries_2-ARIMA_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/7-TimeSeries/2-ARIMA/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 使用支持向量回归器进行时间序列预测",
+    "file": "ml/7-TimeSeries_3-SVR.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/7-TimeSeries/3-SVR/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 一个新的 SVR 模型",
+    "file": "ml/7-TimeSeries_3-SVR_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/7-TimeSeries/3-SVR/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 强化学习与 Q 学习简介",
+    "file": "ml/8-Reinforcement_1-QLearning.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/8-Reinforcement/1-QLearning/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 一个更真实的世界",
+    "file": "ml/8-Reinforcement_1-QLearning_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/8-Reinforcement/1-QLearning/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · CartPole 滑行",
+    "file": "ml/8-Reinforcement_2-Gym.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/8-Reinforcement/2-Gym/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 训练山地车",
+    "file": "ml/8-Reinforcement_2-Gym_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/8-Reinforcement/2-Gym/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 后记：机器学习在现实世界中的应用",
+    "file": "ml/9-Real-World_1-Applications.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/9-Real-World/1-Applications/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 一个机器学习寻宝游戏",
+    "file": "ml/9-Real-World_1-Applications_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/9-Real-World/1-Applications/assignment.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 教材 · 后记：使用负责任的AI仪表板组件进行机器学习模型调试",
+    "file": "ml/9-Real-World_2-Debugging-ML-Models.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/9-Real-World/2-Debugging-ML-Models/README.md"
+  },
+  {
+    "base": "builtin_ml",
+    "source": "机器学习 · 练习 · 探索负责任人工智能（RAI）仪表板",
+    "file": "ml/9-Real-World_2-Debugging-ML-Models_assignment.md",
+    "url": "https://github.com/microsoft/ML-For-Beginners/blob/8bc5d13acf7062099b8fdc9330bbe41253fdf132/translations/zh-CN/9-Real-World/2-Debugging-ML-Models/assignment.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 安装",
+    "file": "rust/ch01-01-installation.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch01-01-installation.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · Hello, World!",
+    "file": "rust/ch01-02-hello-world.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch01-02-hello-world.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · Hello, Cargo!",
+    "file": "rust/ch01-03-hello-cargo.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch01-03-hello-cargo.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 变量和可变性",
+    "file": "rust/ch03-01-variables-and-mutability.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch03-01-variables-and-mutability.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 数据类型",
+    "file": "rust/ch03-02-data-types.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch03-02-data-types.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 函数",
+    "file": "rust/ch03-03-how-functions-work.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch03-03-how-functions-work.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 注释",
+    "file": "rust/ch03-04-comments.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch03-04-comments.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 控制流",
+    "file": "rust/ch03-05-control-flow.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch03-05-control-flow.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 什么是所有权？",
+    "file": "rust/ch04-01-what-is-ownership.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch04-01-what-is-ownership.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 引用与借用",
+    "file": "rust/ch04-02-references-and-borrowing.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch04-02-references-and-borrowing.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 切片 Slice 类型",
+    "file": "rust/ch04-03-slices.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch04-03-slices.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 定义并实例化结构体",
+    "file": "rust/ch05-01-defining-structs.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch05-01-defining-structs.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 一个使用结构体的示例程序",
+    "file": "rust/ch05-02-example-structs.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch05-02-example-structs.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 方法语法",
+    "file": "rust/ch05-03-method-syntax.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch05-03-method-syntax.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 定义枚举",
+    "file": "rust/ch06-01-defining-an-enum.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch06-01-defining-an-enum.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · match 控制流运算符",
+    "file": "rust/ch06-02-match.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch06-02-match.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · if let 简单控制流",
+    "file": "rust/ch06-03-if-let.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch06-03-if-let.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 包和 crate",
+    "file": "rust/ch07-01-packages-and-crates.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch07-01-packages-and-crates.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 定义模块来控制作用域与私有性",
+    "file": "rust/ch07-02-defining-modules-to-control-scope-and-privacy.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch07-02-defining-modules-to-control-scope-and-privacy.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 路径用于引用模块树中的项",
+    "file": "rust/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 使用 use 关键字将名称引入作用域",
+    "file": "rust/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 将模块分割进不同文件",
+    "file": "rust/ch07-05-separating-modules-into-different-files.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch07-05-separating-modules-into-different-files.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · vector 用来储存一系列的值",
+    "file": "rust/ch08-01-vectors.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch08-01-vectors.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 使用字符串存储 UTF-8 编码的文本",
+    "file": "rust/ch08-02-strings.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch08-02-strings.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 哈希 map 储存键值对",
+    "file": "rust/ch08-03-hash-maps.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch08-03-hash-maps.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · panic! 与不可恢复的错误",
+    "file": "rust/ch09-01-unrecoverable-errors-with-panic.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch09-01-unrecoverable-errors-with-panic.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · Result 与可恢复的错误",
+    "file": "rust/ch09-02-recoverable-errors-with-result.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch09-02-recoverable-errors-with-result.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 使用 panic! 还是不用 panic!",
+    "file": "rust/ch09-03-to-panic-or-not-to-panic.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch09-03-to-panic-or-not-to-panic.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 泛型数据类型",
+    "file": "rust/ch10-01-syntax.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch10-01-syntax.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · trait：定义共享的行为",
+    "file": "rust/ch10-02-traits.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch10-02-traits.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 生命周期与引用有效性",
+    "file": "rust/ch10-03-lifetime-syntax.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch10-03-lifetime-syntax.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 如何编写测试",
+    "file": "rust/ch11-01-writing-tests.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch11-01-writing-tests.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 控制测试如何运行",
+    "file": "rust/ch11-02-running-tests.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch11-02-running-tests.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 测试的组织结构",
+    "file": "rust/ch11-03-test-organization.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch11-03-test-organization.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 接受命令行参数",
+    "file": "rust/ch12-01-accepting-command-line-arguments.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch12-01-accepting-command-line-arguments.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 读取文件",
+    "file": "rust/ch12-02-reading-a-file.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch12-02-reading-a-file.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 重构改进模块性和错误处理",
+    "file": "rust/ch12-03-improving-error-handling-and-modularity.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch12-03-improving-error-handling-and-modularity.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 采用测试驱动开发完善库的功能",
+    "file": "rust/ch12-04-testing-the-librarys-functionality.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch12-04-testing-the-librarys-functionality.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 处理环境变量",
+    "file": "rust/ch12-05-working-with-environment-variables.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch12-05-working-with-environment-variables.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 将错误信息输出到标准错误而不是标准输出",
+    "file": "rust/ch12-06-writing-to-stderr-instead-of-stdout.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch12-06-writing-to-stderr-instead-of-stdout.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 闭包：可以捕获环境的匿名函数",
+    "file": "rust/ch13-01-closures.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch13-01-closures.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 使用迭代器处理元素序列",
+    "file": "rust/ch13-02-iterators.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch13-02-iterators.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 改进 I/O 项目",
+    "file": "rust/ch13-03-improving-our-io-project.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch13-03-improving-our-io-project.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 性能对比：循环 VS 迭代器",
+    "file": "rust/ch13-04-performance.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch13-04-performance.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 采用发布配置自定义构建",
+    "file": "rust/ch14-01-release-profiles.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch14-01-release-profiles.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 将 crate 发布到 Crates.io",
+    "file": "rust/ch14-02-publishing-to-crates-io.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch14-02-publishing-to-crates-io.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · Cargo 工作空间",
+    "file": "rust/ch14-03-cargo-workspaces.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch14-03-cargo-workspaces.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 使用 cargo install 从 Crates.io 安装二进制文件",
+    "file": "rust/ch14-04-installing-binaries.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch14-04-installing-binaries.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · Cargo 自定义扩展命令",
+    "file": "rust/ch14-05-extending-cargo.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch14-05-extending-cargo.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 使用 Box<T> 指向堆上的数据",
+    "file": "rust/ch15-01-box.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch15-01-box.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 通过 Deref trait 将智能指针当作常规引用处理",
+    "file": "rust/ch15-02-deref.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch15-02-deref.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 使用 Drop Trait 运行清理代码",
+    "file": "rust/ch15-03-drop.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch15-03-drop.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · Rc<T> 引用计数智能指针",
+    "file": "rust/ch15-04-rc.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch15-04-rc.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · RefCell<T> 和内部可变性模式",
+    "file": "rust/ch15-05-interior-mutability.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch15-05-interior-mutability.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 引用循环与内存泄漏",
+    "file": "rust/ch15-06-reference-cycles.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch15-06-reference-cycles.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 使用线程同时运行代码",
+    "file": "rust/ch16-01-threads.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch16-01-threads.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 使用消息传递在线程间传送数据",
+    "file": "rust/ch16-02-message-passing.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch16-02-message-passing.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 共享状态并发",
+    "file": "rust/ch16-03-shared-state.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch16-03-shared-state.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 使用 Sync 和 Send trait 的可扩展并发",
+    "file": "rust/ch16-04-extensible-concurrency-sync-and-send.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch16-04-extensible-concurrency-sync-and-send.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 面向对象语言的特征",
+    "file": "rust/ch17-01-what-is-oo.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch17-01-what-is-oo.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 为使用不同类型的值而设计的 trait 对象",
+    "file": "rust/ch17-02-trait-objects.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch17-02-trait-objects.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 面向对象设计模式的实现",
+    "file": "rust/ch17-03-oo-design-patterns.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch17-03-oo-design-patterns.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 所有可能会用到模式的位置",
+    "file": "rust/ch18-01-all-the-places-for-patterns.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch18-01-all-the-places-for-patterns.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · Refutability（可反驳性）: 模式是否会匹配失效",
+    "file": "rust/ch18-02-refutability.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch18-02-refutability.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 模式语法",
+    "file": "rust/ch18-03-pattern-syntax.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch18-03-pattern-syntax.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 不安全 Rust",
+    "file": "rust/ch19-01-unsafe-rust.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch19-01-unsafe-rust.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 高级 trait",
+    "file": "rust/ch19-03-advanced-traits.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch19-03-advanced-traits.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 高级类型",
+    "file": "rust/ch19-04-advanced-types.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch19-04-advanced-types.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 高级函数与闭包",
+    "file": "rust/ch19-05-advanced-functions-and-closures.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch19-05-advanced-functions-and-closures.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 宏",
+    "file": "rust/ch19-06-macros.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch19-06-macros.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 构建单线程 Web 服务器",
+    "file": "rust/ch20-01-single-threaded.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch20-01-single-threaded.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 将单线程服务器变为多线程服务器",
+    "file": "rust/ch20-02-multithreaded.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch20-02-multithreaded.md"
+  },
+  {
+    "base": "builtin_rust",
+    "source": "Rust 程序设计 · 教材 · 优雅停机与清理",
+    "file": "rust/ch20-03-graceful-shutdown-and-cleanup.md",
+    "url": "https://github.com/rust-lang-cn/book-cn/blob/cde74c448e301ce8ac7960a0d3dc879efd83635d/src/ch20-03-graceful-shutdown-and-cleanup.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 编程语言与现代开发工具简介",
+    "file": "web/1-getting-started-lessons_1-intro-to-programming-languages.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/1-getting-started-lessons/1-intro-to-programming-languages/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · Assignment: 探索现代网络开发工具",
+    "file": "web/1-getting-started-lessons_1-intro-to-programming-languages_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/1-getting-started-lessons/1-intro-to-programming-languages/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · GitHub简介",
+    "file": "web/1-getting-started-lessons_2-github-basics.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/1-getting-started-lessons/2-github-basics/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 创建无障碍网页",
+    "file": "web/1-getting-started-lessons_3-accessibility.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/1-getting-started-lessons/3-accessibility/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 综合网站无障碍审计",
+    "file": "web/1-getting-started-lessons_3-accessibility_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/1-getting-started-lessons/3-accessibility/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · JavaScript 基础：数据类型",
+    "file": "web/2-js-basics_1-data-types.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/2-js-basics/1-data-types/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 数据类型练习：电子商务购物车",
+    "file": "web/2-js-basics_1-data-types_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/2-js-basics/1-data-types/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · JavaScript 基础：方法与函数",
+    "file": "web/2-js-basics_2-functions-methods.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/2-js-basics/2-functions-methods/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 有趣的函数",
+    "file": "web/2-js-basics_2-functions-methods_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/2-js-basics/2-functions-methods/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · JavaScript基础：做出决策",
+    "file": "web/2-js-basics_3-making-decisions.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/2-js-basics/3-making-decisions/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 做决策：学生成绩处理器",
+    "file": "web/2-js-basics_3-making-decisions_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/2-js-basics/3-making-decisions/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · JavaScript 基础知识：数组和循环",
+    "file": "web/2-js-basics_4-arrays-loops.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/2-js-basics/4-arrays-loops/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 数组与循环作业",
+    "file": "web/2-js-basics_4-arrays-loops_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/2-js-basics/4-arrays-loops/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · Terrarium 项目第一部分：HTML 入门",
+    "file": "web/3-terrarium_1-intro-to-html.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/3-terrarium/1-intro-to-html/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · HTML 练习作业：构建博客原型",
+    "file": "web/3-terrarium_1-intro-to-html_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/3-terrarium/1-intro-to-html/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · Terrarium Project 第二部分：CSS 介绍",
+    "file": "web/3-terrarium_2-intro-to-css.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/3-terrarium/2-intro-to-css/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · CSS 重构作业",
+    "file": "web/3-terrarium_2-intro-to-css_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/3-terrarium/2-intro-to-css/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · Terrarium 项目第三部分：DOM 操作与 JavaScript 闭包",
+    "file": "web/3-terrarium_3-intro-to-DOM-and-closures.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/3-terrarium/3-intro-to-DOM-and-closures/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · DOM 元素调查作业",
+    "file": "web/3-terrarium_3-intro-to-DOM-and-closures_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/3-terrarium/3-intro-to-DOM-and-closures/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 浏览器扩展项目第一部分：关于浏览器的一切",
+    "file": "web/5-browser-extension_1-about-browsers.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/5-browser-extension/1-about-browsers/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 作业：重新设计你的浏览器扩展样式",
+    "file": "web/5-browser-extension_1-about-browsers_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/5-browser-extension/1-about-browsers/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 浏览器扩展项目第二部分：调用 API，使用本地存储",
+    "file": "web/5-browser-extension_2-forms-browsers-local-storage.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/5-browser-extension/2-forms-browsers-local-storage/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 采用一个 API",
+    "file": "web/5-browser-extension_2-forms-browsers-local-storage_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/5-browser-extension/2-forms-browsers-local-storage/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 浏览器扩展项目 第3部分：了解后台任务与性能",
+    "file": "web/5-browser-extension_3-background-tasks-and-performance.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/5-browser-extension/3-background-tasks-and-performance/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 分析网站性能",
+    "file": "web/5-browser-extension_3-background-tasks-and-performance_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/5-browser-extension/3-background-tasks-and-performance/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 构建一个太空游戏 第一部分: 介绍",
+    "file": "web/6-space-game_1-introduction.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/1-introduction/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 模拟游戏：应用设计模式",
+    "file": "web/6-space-game_1-introduction_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/1-introduction/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 构建太空游戏第二部分：将英雄和怪物绘制到画布上",
+    "file": "web/6-space-game_2-drawing-to-canvas.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/2-drawing-to-canvas/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 作业：探索 Canvas API",
+    "file": "web/6-space-game_2-drawing-to-canvas_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/2-drawing-to-canvas/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 构建太空游戏 第3部分：添加运动",
+    "file": "web/6-space-game_3-moving-elements-around.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/3-moving-elements-around/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 评论你的代码",
+    "file": "web/6-space-game_3-moving-elements-around_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/3-moving-elements-around/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 构建太空游戏 第4部分：添加激光枪并检测碰撞",
+    "file": "web/6-space-game_4-collision-detection.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/4-collision-detection/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 探索碰撞",
+    "file": "web/6-space-game_4-collision-detection_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/4-collision-detection/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 构建太空游戏 第5部分：计分与生命",
+    "file": "web/6-space-game_5-keeping-score.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/5-keeping-score/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 创建一个计分游戏",
+    "file": "web/6-space-game_5-keeping-score_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/5-keeping-score/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 构建太空游戏第6部分：结束与重启",
+    "file": "web/6-space-game_6-end-condition.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/6-end-condition/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 构建一个示例游戏",
+    "file": "web/6-space-game_6-end-condition_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/6-space-game/6-end-condition/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 构建银行应用第1部分：Web应用中的HTML模板与路由",
+    "file": "web/7-bank-project_1-template-route.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/7-bank-project/1-template-route/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 改进路由",
+    "file": "web/7-bank-project_1-template-route_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/7-bank-project/1-template-route/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 构建银行应用第 2 部分：构建登录和注册表单",
+    "file": "web/7-bank-project_2-forms.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/7-bank-project/2-forms/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 使用现代 CSS 美化你的银行应用",
+    "file": "web/7-bank-project_2-forms_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/7-bank-project/2-forms/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 构建银行应用 第3部分：获取和使用数据的方法",
+    "file": "web/7-bank-project_3-data.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/7-bank-project/3-data/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 代码重构与文档作业",
+    "file": "web/7-bank-project_3-data_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/7-bank-project/3-data/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 构建银行应用 第4部分：状态管理概念",
+    "file": "web/7-bank-project_4-state-management.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/7-bank-project/4-state-management/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 实现“添加交易”对话框",
+    "file": "web/7-bank-project_4-state-management_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/7-bank-project/4-state-management/assignment.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 教材 · 使用代码编辑器：掌握 VSCode.dev",
+    "file": "web/8-code-editor_1-using-a-code-editor.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/8-code-editor/1-using-a-code-editor/README.md"
+  },
+  {
+    "base": "builtin_web",
+    "source": "Web 开发 · 练习 · 使用 VSCode.dev 创建简历网站",
+    "file": "web/8-code-editor_1-using-a-code-editor_assignment.md",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/7e700814d51ec0ad2fad6e17283db404c1130733/translations/zh-CN/8-code-editor/1-using-a-code-editor/assignment.md"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 1 应用程序与基本执行环境 · 引言",
+    "file": "rcore/1-0intro.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter1/0intro.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 1 应用程序与基本执行环境 · 应用程序执行环境与平台支持",
+    "file": "rcore/1-1app-ee-platform.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter1/1app-ee-platform.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 1 应用程序与基本执行环境 · 移除标准库依赖",
+    "file": "rcore/1-2remove-std.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter1/2remove-std.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 1 应用程序与基本执行环境 · 内核第一条指令（基础篇）",
+    "file": "rcore/1-3first-instruction-in-kernel1.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter1/3first-instruction-in-kernel1.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 1 应用程序与基本执行环境 · 内核第一条指令（实践篇）",
+    "file": "rcore/1-4first-instruction-in-kernel2.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter1/4first-instruction-in-kernel2.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 1 应用程序与基本执行环境 · 为内核支持函数调用",
+    "file": "rcore/1-5support-func-call.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter1/5support-func-call.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 1 应用程序与基本执行环境 · 基于 SBI 服务完成输出和关机",
+    "file": "rcore/1-6print-and-shutdown-based-on-sbi.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter1/6print-and-shutdown-based-on-sbi.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 1 应用程序与基本执行环境 · 练习",
+    "file": "rcore/1-7exercise.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter1/7exercise.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 1 应用程序与基本执行环境 · 练习参考答案",
+    "file": "rcore/1-8answer.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter1/8answer.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 2 批处理系统 · 引言",
+    "file": "rcore/2-0intro.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter2/0intro.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 2 批处理系统 · 特权级机制",
+    "file": "rcore/2-1rv-privilege.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter2/1rv-privilege.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 2 批处理系统 · 实现应用程序",
+    "file": "rcore/2-2application.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter2/2application.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 2 批处理系统 · 实现批处理操作系统",
+    "file": "rcore/2-3batch-system.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter2/3batch-system.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 2 批处理系统 · 实现特权级的切换",
+    "file": "rcore/2-4trap-handling.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter2/4trap-handling.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 2 批处理系统 · 练习",
+    "file": "rcore/2-5exercise.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter2/5exercise.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 2 批处理系统 · 练习参考答案",
+    "file": "rcore/2-6answer.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter2/6answer.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 3 多道程序与分时多任务 · 引言",
+    "file": "rcore/3-0intro.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter3/0intro.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 3 多道程序与分时多任务 · 多道程序放置与加载",
+    "file": "rcore/3-1multi-loader.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter3/1multi-loader.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 3 多道程序与分时多任务 · 任务切换",
+    "file": "rcore/3-2task-switching.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter3/2task-switching.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 3 多道程序与分时多任务 · 多道程序与协作式调度",
+    "file": "rcore/3-3multiprogramming.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter3/3multiprogramming.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 3 多道程序与分时多任务 · 分时多任务系统与抢占式调度",
+    "file": "rcore/3-4time-sharing-system.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter3/4time-sharing-system.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 3 多道程序与分时多任务 · 练习",
+    "file": "rcore/3-5exercise.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter3/5exercise.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 3 多道程序与分时多任务 · 练习参考答案",
+    "file": "rcore/3-6answer.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter3/6answer.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 4 地址空间 · 引言",
+    "file": "rcore/4-0intro.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter4/0intro.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 4 地址空间 · Rust 中的动态内存分配",
+    "file": "rcore/4-1rust-dynamic-allocation.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter4/1rust-dynamic-allocation.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 4 地址空间 · 地址空间",
+    "file": "rcore/4-2address-space.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter4/2address-space.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 4 地址空间 · SV39 多级页表的硬件机制",
+    "file": "rcore/4-3sv39-implementation-1.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter4/3sv39-implementation-1.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 4 地址空间 · 管理 SV39 多级页表",
+    "file": "rcore/4-4sv39-implementation-2.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter4/4sv39-implementation-2.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 4 地址空间 · 内核与应用的地址空间",
+    "file": "rcore/4-5kernel-app-spaces.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter4/5kernel-app-spaces.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 4 地址空间 · 基于地址空间的分时多任务",
+    "file": "rcore/4-6multitasking-based-on-as.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter4/6multitasking-based-on-as.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 4 地址空间 · 超越物理内存的地址空间",
+    "file": "rcore/4-7more-as.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter4/7more-as.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 4 地址空间 · 练习",
+    "file": "rcore/4-8exercise.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter4/8exercise.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 4 地址空间 · 练习参考答案",
+    "file": "rcore/4-9answer.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter4/9answer.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 5 进程 · 引言",
+    "file": "rcore/5-0intro.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter5/0intro.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 5 进程 · 进程概念及重要系统调用",
+    "file": "rcore/5-1process.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter5/1process.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 5 进程 · 进程管理的核心数据结构",
+    "file": "rcore/5-2core-data-structures.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter5/2core-data-structures.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 5 进程 · 进程管理机制的设计实现",
+    "file": "rcore/5-3implement-process-mechanism.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter5/3implement-process-mechanism.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 5 进程 · 进程调度",
+    "file": "rcore/5-4scheduling.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter5/4scheduling.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 5 进程 · 练习",
+    "file": "rcore/5-5exercise.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter5/5exercise.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 5 进程 · 练习参考答案",
+    "file": "rcore/5-6answer.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter5/6answer.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 6 文件系统 · 引言",
+    "file": "rcore/6-0intro.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter6/0intro.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 6 文件系统 · 文件系统接口",
+    "file": "rcore/6-1fs-interface.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter6/1fs-interface.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 6 文件系统 · 简易文件系统 easy-fs",
+    "file": "rcore/6-2fs-implementation.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter6/2fs-implementation.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 6 文件系统 · 在内核中接入 easy-fs",
+    "file": "rcore/6-3using-easy-fs-in-kernel.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter6/3using-easy-fs-in-kernel.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 6 文件系统 · 练习",
+    "file": "rcore/6-4exercise.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter6/4exercise.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 6 文件系统 · 练习参考答案",
+    "file": "rcore/6-5answer.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter6/5answer.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 7 进程间通信与 I/O 重定向 · 引言",
+    "file": "rcore/7-0intro.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter7/0intro.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 7 进程间通信与 I/O 重定向 · 基于文件的标准输入/输出",
+    "file": "rcore/7-1file-descriptor.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter7/1file-descriptor.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 7 进程间通信与 I/O 重定向 · 管道",
+    "file": "rcore/7-2pipe.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter7/2pipe.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 7 进程间通信与 I/O 重定向 · 命令行参数与标准 I/O 重定向",
+    "file": "rcore/7-3cmdargs-and-redirection.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter7/3cmdargs-and-redirection.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 7 进程间通信与 I/O 重定向 · 信号",
+    "file": "rcore/7-4signal.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter7/4signal.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 7 进程间通信与 I/O 重定向 · 练习",
+    "file": "rcore/7-5exercise.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter7/5exercise.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 7 进程间通信与 I/O 重定向 · 练习参考答案",
+    "file": "rcore/7-6answer.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter7/6answer.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 8 并发 · 引言",
+    "file": "rcore/8-0intro.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter8/0intro.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 8 并发 · 内核态的线程管理",
+    "file": "rcore/8-1thread-kernel.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter8/1thread-kernel.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 8 并发 · 用户态的线程管理",
+    "file": "rcore/8-1thread.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter8/1thread.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 8 并发 · 互斥锁",
+    "file": "rcore/8-2lock.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter8/2lock.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 8 并发 · 信号量机制",
+    "file": "rcore/8-3semaphore.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter8/3semaphore.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 8 并发 · 条件变量机制",
+    "file": "rcore/8-4condition-variable.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter8/4condition-variable.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 8 并发 · 并发中的问题",
+    "file": "rcore/8-5concurrency-problem.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter8/5concurrency-problem.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 8 并发 · 练习",
+    "file": "rcore/8-6exercise.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter8/6exercise.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 8 并发 · 练习参考答案",
+    "file": "rcore/8-7answer.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter8/7answer.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 9 I/O设备管理 · 引言",
+    "file": "rcore/9-0intro.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter9/0intro.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 9 I/O设备管理 · I/O设备",
+    "file": "rcore/9-1io-interface.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter9/1io-interface.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 9 I/O设备管理 · 外设平台",
+    "file": "rcore/9-2device-driver-0.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter9/2device-driver-0.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 9 I/O设备管理 · 串口驱动程序",
+    "file": "rcore/9-2device-driver-1.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter9/2device-driver-1.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 9 I/O设备管理 · virtio设备驱动程序",
+    "file": "rcore/9-2device-driver-2.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter9/2device-driver-2.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 9 I/O设备管理 · virtio_blk块设备驱动程序",
+    "file": "rcore/9-2device-driver-3.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter9/2device-driver-3.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 9 I/O设备管理 · virtio_gpu设备驱动程序",
+    "file": "rcore/9-2device-driver-4.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter9/2device-driver-4.rst"
+  },
+  {
+    "base": "builtin_rcore",
+    "source": "rCore · 9 I/O设备管理 · 练习",
+    "file": "rcore/9-4exercise.rst",
+    "url": "https://github.com/rcore-os/rCore-Tutorial-Book-v3/blob/fe16ac12feea76333a6d189bbabf09594ff94cef/source/chapter9/4exercise.rst"
+  }
+]

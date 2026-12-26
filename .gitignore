@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *.pyd
 .pytest_cache/
+pytest-of-*/
 .mypy_cache/
 .ruff_cache/
 .coverage
@@ -31,3 +32,6 @@ pip-*/
 
 # Office 临时锁文件
 ~$*
+.teaching/
+web/node_modules/
+web/dist/

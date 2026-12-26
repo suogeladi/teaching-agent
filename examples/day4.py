@@ -9,6 +9,7 @@ from langchain_core.output_parsers import StrOutputParser
 from pymilvus import MilvusClient
 
 from config import load_settings
+import builtin_library
 from llm import create_chat_model, create_openai_embeddings
 
 DEFAULT = "teaching_day3_58344ae416058237"
@@ -37,6 +38,8 @@ PROMPT = ChatPromptTemplate.from_messages([
 
 
 def retrieve(settings, collection, questions):
+    if collection in builtin_library.GROUPS:
+        return [builtin_library.lookup(collection, q) for q in questions]
     client = MilvusClient(uri=settings.milvus_uri, token=settings.milvus_token or "",
                           timeout=10)
     try:
@@ -64,6 +67,8 @@ def baseline(question, hits):
 
 def select(question, hits):
     """保留语义检索，优先使用包含查询中明确标识符的原文。"""
+    if hits and hits[0].get("local"):
+        return hits
     kept = baseline(question, hits)
     names = set(re.findall(r"[a-z_][a-z_0-9]*", question.lower()))
     if not re.search(r"[一-龥]", question):
