@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { LoaderCircle } from 'lucide-vue-next'
-import { api, render } from './api'
+import { api, type Extensions } from './api'
+import ExtensionsPanel from './components/ExtensionsPanel.vue'
 import { t, type MessageKey } from './i18n'
 
 const props = defineProps<{ tool: string; base: string; baseName: string }>()
-const emit = defineEmits<{ (e: 'error', value: unknown): void }>()
+const emit = defineEmits<{ error: [value: unknown]; use: [name: string] }>()
 
-const tab = ref<'mcp' | 'skills' | 'events'>('mcp')
+type Tab = 'mcp' | 'skills' | 'plugins' | 'events'
+const tab = ref<Tab>('skills')
+const extensions = ref<Extensions>({ skills: {}, plugins: {}, errors: [] })
 const selected = ref('calculate_grade')
 const meta = ref<any>({})
 const events = ref<any[]>([])
@@ -23,9 +26,10 @@ const names: Record<string, MessageKey> = {
   ask_knowledge: 'tools.tool.ask_knowledge',
 }
 
-const tabs: { id: 'mcp' | 'skills' | 'events'; label: MessageKey }[] = [
-  { id: 'mcp', label: 'tools.tab.mcp' },
+const tabs: { id: Tab; label: MessageKey }[] = [
   { id: 'skills', label: 'tools.tab.skills' },
+  { id: 'plugins', label: 'tools.tab.plugins' },
+  { id: 'mcp', label: 'tools.tab.mcp' },
   { id: 'events', label: 'tools.tab.events' },
 ]
 
@@ -46,11 +50,12 @@ async function run(fn: () => Promise<void>) {
 watch(() => props.tool, tool => {
   result.value = ''
   selected.value = tool || 'calculate_grade'
-  tab.value = 'mcp'
-  run(async () => { meta.value = await api('tools') })
+  tab.value = tool ? 'mcp' : 'skills'
+  run(async () => { extensions.value = await api('extensions') })
 }, { immediate: true })
 
 watch(tab, value => {
+  if (value === 'mcp') run(async () => { meta.value = await api('tools') })
   if (value === 'events') run(async () => { events.value = await api('events') })
 })
 
@@ -73,7 +78,7 @@ function invoke() {
 
 <template>
   <h2>{{ t('tools.title') }}</h2>
-  <div class="tabs mb-5">
+  <div class="tabs mb-5 flex-wrap">
     <button v-for="item in tabs" :key="item.id" :class="{ active: tab === item.id }" @click="tab = item.id">
       {{ t(item.label) }}
     </button>
@@ -96,15 +101,11 @@ function invoke() {
     <label v-else>{{ t('tools.question', { base: baseName }) }}
       <input v-model="q" :placeholder="t('tools.questionPlaceholder')">
     </label>
-    <button class="primary" :disabled="busy" @click="invoke">{{ t('tools.run') }}</button>
+    <button class="primary" :disabled="busy || !extensions.plugins[selected]" @click="invoke">{{ t('tools.run') }}</button>
     <strong class="whitespace-pre-wrap" v-if="result">{{ result }}</strong>
   </div>
-  <div v-else-if="tab === 'skills'" class="panel">
-    <details class="snippet" v-for="skill in (meta.skills || {})" :key="skill.name">
-      <summary>{{ skill.name }} · {{ skill.description }}</summary>
-      <div class="prose" v-html="render(skill.body)"></div>
-    </details>
-  </div>
+  <ExtensionsPanel v-else-if="tab === 'skills' || tab === 'plugins'" v-model="extensions"
+    :tab="tab" @error="emit('error', $event)" @use="emit('use', $event)" />
   <div v-else class="panel">
     <p v-if="!events.length">{{ t('tools.noRecords') }}</p>
     <div class="row" v-for="event in events" :key="event.task + event.started">

@@ -25,7 +25,9 @@ import course_vectors
 import web_settings
 from agent.context import AgentContext
 from agent.runtime import run_turn
-from artifact_store import MAX_UPLOAD_SIZE, ArtifactStore
+from agent.skills import catalogue, save_skill, skill_path
+from agent.tools import MCP_WHITELIST
+from artifact_store import MAX_UPLOAD_SIZE, UPLOAD_EXTENSIONS, ArtifactStore
 from config import PROJECT_ROOT, load_settings
 from examples.day3 import load_file, split
 from examples.day4 import DEFAULT, FALLBACK, retrieve, select
@@ -48,6 +50,8 @@ settings_file = store / "web_settings.json"
 default_base = os.getenv("TEACHING_COLLECTION") or DEFAULT
 ACTIVE_RUNS: dict[str, asyncio.Event] = {}
 vector_sync_lock = Lock()
+skill_lock = Lock()
+PLUGINS = (*MCP_WHITELIST, "grade_exam", "generate_word", "generate_ppt", "generate_excel", "generate_pdf")
 
 
 @contextmanager
@@ -75,6 +79,7 @@ def save(kind, name, content, uid=None, *, space="", steps=None):
 
 
 with database() as db:
+    db.execute("CREATE TABLE IF NOT EXISTS disabled_extensions(kind TEXT, name TEXT, PRIMARY KEY(kind,name))")
     db.execute("CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, kind TEXT, name TEXT, content TEXT, updated INTEGER)")
     db.execute("CREATE TABLE IF NOT EXISTS spaces(id TEXT PRIMARY KEY, name TEXT NOT NULL, base TEXT NOT NULL)")
     columns = {row["name"] for row in db.execute("PRAGMA table_info(items)")}
@@ -120,7 +125,7 @@ async def local_only(request: Request, call_next):
     except Exception as exc:
         response = JSONResponse({"detail": hint(exc)}, status_code=400)
     if request.method == "POST" and request.url.path not in (
-        "/api/chat", "/api/create", "/api/settings/api-key/reveal",
+        "/api/chat", "/api/create",
     ):
         record(request.url.path, start, response.status_code < 400)
     if request.url.path.startswith("/api/settings"):
@@ -214,11 +219,6 @@ def model_list(data: dict):
 @app.post("/api/settings/test")
 def test_model(data: dict):
     return web_settings.test_connection(data, settings, settings_file)
-
-
-@app.post("/api/settings/api-key/reveal")
-def reveal_key():
-    return {"api_key": web_settings.reveal_api_key(settings, settings_file) or ""}
 
 
 @app.post("/api/settings/export")
@@ -437,7 +437,7 @@ def capabilities():
         "version": web_settings.APP_VERSION,
         "pdf_conversion": tool is not None,
         "libreoffice": tool.name if tool else "",
-        "formats": ["docx", "pptx", "xlsx", "pdf", "md", "txt", "csv"],
+        "formats": sorted(UPLOAD_EXTENSIONS),
     }
 
 
@@ -664,7 +664,10 @@ async def chat(data: ChatQuery):
         def save_generated_doc(name, content, doc_space, doc_steps):
             return save("doc", name, content, space=doc_space, steps=doc_steps)
 
+        extensions = extension_list()
         ctx = AgentContext(
+            skills=extensions["skills"],
+            disabled_tools={name for name, enabled in extensions["plugins"].items() if not enabled},
             settings=chat_model_settings,
             artifacts=artifacts,
             base=base,
@@ -716,6 +719,11 @@ def preview_plan(data: Creation):
 @app.post("/api/create")
 async def create(data: Creation):
     item(data.base, "base")
+    extensions = extension_list()
+    if not extensions["plugins"]["search_knowledge"]:
+        raise UserError("教材原文检索已停用，请先在工具中心启用。")
+    if data.kind == "知识点" and not extensions["skills"]["key-points"]["enabled"]:
+        raise UserError("请先在技能中心启用知识点提取。")
 
     async def compose(send):
         steps = []
@@ -744,6 +752,62 @@ async def create(data: Creation):
     return stream("生成"+data.kind, compose)
 
 
+@app.get("/api/extensions")
+def extension_list():
+    skills, errors = catalogue(store / "skills")
+    with database() as db:
+        disabled = set(map(tuple, db.execute("SELECT kind,name FROM disabled_extensions")))
+    for name, skill in skills.items():
+        skill["enabled"] = ("skill", name) not in disabled
+    return {"skills": skills, "errors": errors,
+            "plugins": {name: ("plugin", name) not in disabled for name in PLUGINS}}
+
+
+@app.post("/api/skills")
+def add_skill(data: dict):
+    with skill_lock:
+        save_skill(store / "skills", data, update=False)
+    return extension_list()
+
+
+@app.put("/api/skills/{name}")
+def edit_skill(name: str, data: dict):
+    with skill_lock:
+        save_skill(store / "skills", {**data, "name": name}, update=True)
+    return extension_list()
+
+
+@app.delete("/api/skills/{name}")
+def remove_skill(name: str):
+    with skill_lock:
+        skill = extension_list()["skills"].get(name)
+        if not skill or skill["builtin"]:
+            raise UserError("只能删除已存在的个人技能。")
+        path = skill_path(store / "skills", name)
+        path.unlink()
+        if not any(path.parent.iterdir()):
+            path.parent.rmdir()
+        with database() as db:
+            db.execute("DELETE FROM disabled_extensions WHERE kind='skill' AND name=?", (name,))
+    return extension_list()
+
+
+class ExtensionSwitch(BaseModel):
+    enabled: bool
+
+
+@app.put("/api/extensions/{kind}/{name}")
+def switch_extension(kind: Literal["skill", "plugin"], name: str, data: ExtensionSwitch):
+    if name not in extension_list()[kind + "s"]:
+        raise UserError("未找到该技能或插件。")
+    with database() as db:
+        if data.enabled:
+            db.execute("DELETE FROM disabled_extensions WHERE kind=? AND name=?", (kind, name))
+        else:
+            db.execute("INSERT OR IGNORE INTO disabled_extensions VALUES(?,?)", (kind, name))
+    return extension_list()
+
+
 @app.get("/api/tools")
 async def tools():
     async with connect(default_base) as session:
@@ -753,6 +817,8 @@ async def tools():
 
 @app.post("/api/tool/{name}")
 async def invoke(name: Literal["calculate_grade", "search_knowledge", "ask_knowledge"], data: dict):
+    if not extension_list()["plugins"][name]:
+        raise UserError("该插件已停用，请在插件中心启用。")
     base = data.pop("base", default_base)
     item(base, "base")
     async with connect(base) as session:

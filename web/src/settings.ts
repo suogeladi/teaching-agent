@@ -12,7 +12,6 @@ export interface ChatSettings {
   base_url: string
   model: string
   key_configured: boolean
-  key_masked: string
   key_source: string
   requires_key: boolean
   overridden: boolean
@@ -27,7 +26,6 @@ export const chatSettings = reactive<ChatSettings>({
   base_url: 'https://api.openai.com/v1',
   model: '',
   key_configured: false,
-  key_masked: '',
   key_source: 'none',
   requires_key: true,
   overridden: false,

@@ -5,11 +5,10 @@ from runtime_errors import UserError
 from hashlib import sha256
 from pathlib import Path
 
-from docx import Document as Word
+from generator.text_extract import extract_text, IMAGE_TYPES
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pymilvus import MilvusClient
-from pypdf import PdfReader
 
 from config import load_settings
 from llm import create_openai_embeddings
@@ -20,25 +19,16 @@ SAMPLES = Path(__file__).resolve().parents[1] / "data" / "day3"
 def load_file(path: Path) -> list[Document]:
     if not path.is_file():
         raise FileNotFoundError(path)
-    suffix = path.suffix.lower()
-    if suffix == ".pdf":
-        pages = [page.extract_text() or "" for page in PdfReader(path).pages]
-    elif suffix == ".docx":
-        word = Word(path)
-        lines = [p.text for p in word.paragraphs]
-        for table in word.tables:
-            lines.extend(" | ".join(c.text for c in row.cells) for row in table.rows)
-        pages = ["\n".join(lines)]
-    elif suffix in {".txt", ".md"}:
-        pages = [path.read_text(encoding="utf-8-sig")]
-    else:
-        raise UserError(f"不支持的文件格式：{suffix}")
+    suffix = path.suffix.lower().lstrip(".")
+    if suffix not in {"pdf", "docx", "txt", "md"} | IMAGE_TYPES:
+        raise UserError(f"不支持的文件格式：{path.suffix}")
+    pages = extract_text(path).split("\f")
     docs = [
         Document(page_content=text.strip(), metadata={"source": path.name, "page": n})
         for n, text in enumerate(pages, 1) if text.strip()
     ]
     if not docs:
-        raise UserError(f"{path.name} 无可提取文本，扫描件请先做 OCR。")
+        raise UserError(f"{path.name} 无可提取文本，请检查文件内容或扫描清晰度。")
     return docs
 
 

@@ -2,6 +2,7 @@
 import argparse
 import asyncio
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -28,15 +29,17 @@ def section_text(value):
     raise ValueError("章节内容缺失或格式错误。")
 
 
+def read_skill(path):
+    text = path.read_text(encoding="utf-8-sig")
+    start, header, body = re.split(r"^---[ \t]*$", text, maxsplit=2, flags=re.M)
+    info = yaml.safe_load(header)
+    if start.strip() or info["name"] != path.parent.name or not body.strip():
+        raise ValueError(f"Skill 名称或正文错误：{path}")
+    return {**info, "body": body.strip()}
+
+
 def read_skills():
-    skills = {}
-    for path in sorted(ROOT.glob("*/SKILL.md")):
-        _, header, body = path.read_text(encoding="utf-8").split("---", 2)
-        info = yaml.safe_load(header)
-        if info["name"] != path.parent.name or not body.strip():
-            raise ValueError(f"Skill 名称或正文错误：{path}")
-        skills[info["name"]] = {**info, "body": body.strip()}
-    return skills
+    return {path.parent.name: read_skill(path) for path in sorted(ROOT.glob("*/SKILL.md"))}
 
 
 def route(task):
@@ -47,12 +50,14 @@ def route(task):
     return matches[0]
 
 
-async def generate(session, skill, topic, model=None, tool_caller=None):
+async def generate(session, skill, topic, model=None, tool_caller=None, instructions="", extra_chunks=()):
     topic = topic.strip()
     if not topic:
         raise ValueError("请输入章节或主题。")
     caller = tool_caller or call
-    chunks = (await caller(session, "search_knowledge", {"question": topic}))["chunks"]
+    chunks = list(extra_chunks)
+    if session is not None:
+        chunks.extend((await caller(session, "search_knowledge", {"question": topic}))["chunks"])
     if not chunks:
         return FALLBACK
     sections = skill["metadata"]["sections"].split("|")
@@ -73,7 +78,7 @@ async def generate(session, skill, topic, model=None, tool_caller=None):
     )
     model = model if model is not None else create_chat_model(load_settings())
     response = await model.bind(response_format={"type": "json_object"}).ainvoke([
-        ("system", system), ("human", f"主题：{topic}\n资料：\n{context}")])
+        ("system", system), ("human", f"{instructions}主题：{topic}\n资料：\n{context}")])
     try:
         data = JsonOutputParser().invoke(response)
     except OutputParserException as error:

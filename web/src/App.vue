@@ -6,11 +6,12 @@ import {
   ClipboardList, Lightbulb, Calculator, ArrowUpRight, FileText, Copy, RefreshCw,
   Download, Pencil, Trash2, X, Search, Check, ChevronRight, Clock3, Sparkles,
   GraduationCap, FilePenLine, LoaderCircle, SquarePen, BookMarked, ArrowLeft,
-  Square, UploadCloud, FileSpreadsheet, Presentation, FileType, AtSign, Command,
+  Square, UploadCloud, FileSpreadsheet, Presentation, FileType, AtSign, Command, Image as ImageIcon,
 } from 'lucide-vue-next'
 import {
   api, stream, download, downloadFile, render, retrievalLabel,
   type Row, type Turn, type Chunk, type FileInfo, type RefItem,
+  type Extensions,
 } from './api'
 import { t, locale, type MessageKey } from './i18n'
 import CourseTree from './components/CourseTree.vue'
@@ -47,6 +48,7 @@ const commandDefs: { name: string; key: MessageKey; icon: any }[] = [
   { name: 'pdf', key: 'cmd.pdf', icon: Download },
   { name: 'lesson', key: 'cmd.lesson', icon: FilePenLine },
   { name: 'lecture', key: 'cmd.lecture', icon: BookOpen },
+  { name: 'mark', key: 'cmd.mark', icon: ClipboardList },
   { name: 'quiz', key: 'cmd.quiz', icon: ClipboardList },
   { name: 'knowledge', key: 'cmd.knowledge', icon: MessagesSquare },
   { name: 'grade', key: 'cmd.grade', icon: Calculator },
@@ -110,6 +112,19 @@ const error = ref('')
 const notice = ref('')
 const dialog = ref<'' | 'rename' | 'delete'>('')
 const menu = ref<'' | 'mentions' | 'commands'>('')
+const extensions = ref<Extensions>()
+const enabledSkills = computed(() => Object.values(extensions.value?.skills || {}).filter(s => s.enabled))
+const commandsAvailable = computed(() => commandDefs.filter(({ name }) => {
+  const tools: Record<string, string> = {
+    mark: 'grade_exam', grade: 'calculate_grade', search: 'search_knowledge', knowledge: 'search_knowledge',
+    lecture: 'generate_word', lesson: 'generate_word', quiz: 'generate_word',
+  }
+  return extensions.value?.plugins[tools[name] || 'generate_' + name] !== false
+}))
+watch(menu, async value => {
+  if (value !== 'commands') return
+  try { extensions.value = await api('extensions') } catch (error) { fail(error) }
+})
 const field = ref('')
 const target = ref<Row>()
 const input = ref('')
@@ -327,9 +342,10 @@ async function refreshCourses(start?: string) {
 }
 
 function command(event: KeyboardEvent) {
+  if (input.value === '/' && event.key.length === 1) menu.value = ''
   if (input.value || event.isComposing || event.ctrlKey || event.metaKey) return
   if (event.key === '@' || event.key === '/') {
-    event.preventDefault()
+    if (event.key === '@') event.preventDefault()
     menu.value = event.key === '@' ? 'mentions' : 'commands'
   }
 }
@@ -366,6 +382,7 @@ function attach() {
 }
 
 function fileIcon(ext: string) {
+  if (['jpg', 'jpeg', 'png'].includes(ext)) return ImageIcon
   if (ext === 'pptx') return Presentation
   if (ext === 'xlsx' || ext === 'csv') return FileSpreadsheet
   return FileType
@@ -391,17 +408,23 @@ async function loadOutputFiles() {
 
 async function uploadAttachment(event: Event) {
   const target = event.target as HTMLInputElement
-  const picked = target.files?.[0]
-  if (!picked) return
+  const files = Array.from(target.files || [])
+  if (!files.length) return
+  if (attachments.value.length + files.length > 10) {
+    target.value = ''
+    return toast(t('mark.limit'))
+  }
   uploading.value = true
   await guard(async () => {
-    const data = new FormData()
-    data.append('file', picked)
-    data.append('chat', chat.value || '')
-    data.append('space', spaceId.value || '')
-    const info = await api('attach', data) as FileInfo
-    attachments.value.push(info)
-    toast(t('files.uploaded') + ' · ' + info.name)
+    for (const picked of files) {
+      const data = new FormData()
+      data.append('file', picked)
+      data.append('chat', chat.value || '')
+      data.append('space', spaceId.value || '')
+      const info = await api('attach', data) as FileInfo
+      attachments.value.push(info)
+    }
+    toast(t('files.uploaded') + ' · ' + files.length)
   })
   uploading.value = false
   target.value = ''
@@ -422,7 +445,10 @@ function removeAttachment(index: number) {
 }
 
 function insertCommand(name: string) {
-  input.value = `/${name} `
+  const text = input.value === '/' ? '' : input.value
+  const prefix = text.match(/^\/skill\s+\S+\s*/)?.[0] || ''
+  const rest = text.slice(prefix.length)
+  input.value = name.startsWith('skill ') ? `/${name} ${rest}` : `${prefix}/${name} ${rest}`
   menu.value = ''
   nextTick(() => composer.value?.focus())
 }
@@ -494,7 +520,7 @@ function stageText(value: string): string {
 
 async function submit(retry = false) {
   const q = retry ? turns.value.at(-1)?.question : input.value.trim()
-  if (!q || busy.value) return
+  if (!q || busy.value || uploading.value) return
   if (page.value === 0) {
     page.value = 1
     turns.value = []
@@ -538,6 +564,7 @@ async function submit(retry = false) {
           request_id: requestId,
         }, event => {
           if (event.stage) { stage.value = event.stage; turn.steps!.push(event.stage) }
+          if (event.skill) turn.skill = event.skill
           if (event.refs) turn.refs = event.refs
           if (event.token) { turn.text += event.token; bottom() }
           if (event.file) {
@@ -799,6 +826,7 @@ onMounted(() => {
               <LoaderCircle class="spin" />{{ stageText(stage) }}
             </div>
             <div class="line" v-else-if="!busy || i !== turns.length - 1">
+              <span v-if="turn.skill" class="chip"><Sparkles />{{ turn.skill }}</span>
               <button v-if="turn.refs.length" class="chip" @click="chosen = turn.refs">
                 <BookMarked />{{ t('chat.references', { count: turn.refs.length }) }}
               </button>
@@ -809,6 +837,7 @@ onMounted(() => {
           </div>
         </template>
         <div class="composer">
+          <small v-if="uploading" role="status">{{ t('chat.uploading') }}</small>
           <div v-if="mentions.length || attachments.length" class="composer-chips">
             <span v-for="(item, index) in mentions" :key="item.ref" class="ref-chip">
               <AtSign />{{ item.name }}
@@ -819,6 +848,7 @@ onMounted(() => {
               <button type="button" :title="t('composer.remove')" @click="removeAttachment(index)"><X /></button>
             </span>
           </div>
+          <small v-if="/^\/mark(?:\s|$)/i.test(input.trim())" class="block px-3 py-1 text-xs text-slate-500">{{ t('mark.help') }}</small>
           <textarea
             v-model="input"
             ref="composer"
@@ -829,8 +859,8 @@ onMounted(() => {
           ></textarea>
           <div ref="menuBar" class="bar" :class="{ 'menu-below': menuBelow }"
             :style="{ '--menu-height': menuHeight + 'px' }">
-            <input ref="fileInput" hidden type="file"
-              accept=".docx,.pptx,.xlsx,.pdf,.txt,.md,.csv"
+            <input ref="fileInput" hidden multiple type="file"
+              accept=".docx,.pptx,.xlsx,.pdf,.txt,.md,.csv,.jpg,.jpeg,.png"
               :disabled="busy || uploading" @change="uploadAttachment">
             <button class="attach" :title="t('chat.attach')" :aria-label="t('chat.attach')"
               :disabled="busy || uploading" @click="attach">
@@ -850,8 +880,12 @@ onMounted(() => {
               </button>
             </div>
             <div v-if="menu === 'commands'" class="popover command-menu">
+              <small v-if="enabledSkills.length">{{ en ? 'Skills · this message only' : '技能 · 仅本轮使用' }}</small>
+              <button v-for="skill in enabledSkills" :key="'skill-' + skill.name" @click="insertCommand('skill ' + skill.name)">
+                <Sparkles /><span><b>{{ skill.name }}</b><small>{{ skill.description }}</small></span>
+              </button>
               <small>{{ t('cmd.hint') }}</small>
-              <button v-for="entry in commandDefs" :key="entry.name" @click="insertCommand(entry.name)">
+              <button v-for="entry in commandsAvailable" :key="entry.name" @click="insertCommand(entry.name)">
                 <component :is="entry.icon" />
                 <span><b>/{{ entry.name }}</b> · {{ t(entry.key) }}</span>
               </button>
@@ -864,7 +898,7 @@ onMounted(() => {
             <button v-if="busy" class="send stop" :aria-label="t('chat.stop')" :title="t('chat.stop')" @click="stop">
               <Square />
             </button>
-            <button v-else class="send" :aria-label="t('composer.send')" @click="input.trim() ? submit() : composer?.focus()">
+            <button v-else class="send" :disabled="uploading" :aria-label="t('composer.send')" @click="input.trim() ? submit() : composer?.focus()">
               <ArrowUp />
             </button>
           </div>
@@ -1029,7 +1063,8 @@ onMounted(() => {
             </div>
           </template>
         </template>
-        <Tools v-if="page === 5" :tool="tool" :base="base" :base-name="baseName" @error="fail" />
+        <Tools v-if="page === 5" :tool="tool" :base="base" :base-name="baseName" @error="fail"
+          @use="name => { go(1); insertCommand('skill ' + name) }" />
         <Settings
           v-if="page === 6"
           v-model:section="settingsSection"

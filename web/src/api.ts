@@ -37,8 +37,16 @@ export type FileInfo = {
 }
 export type RefItem = {ref:string, name:string, type:'base'|'doc'|'file'}
 export type Turn = {
+  skill?: string
   question:string, text:string, base:string, refs:Chunk[], steps?:string[],
   model?:string, files?:FileInfo[], command?:string, general?:boolean
+}
+export type Skill = {
+  name: string; description: string; triggers: string; body: string
+  enabled: boolean; builtin: boolean
+}
+export type Extensions = {
+  skills: Record<string, Skill>; plugins: Record<string, boolean>; errors: string[]
 }
 
 export async function request(path:string, data?:unknown, method=data?'POST':'GET', signal?:AbortSignal) {

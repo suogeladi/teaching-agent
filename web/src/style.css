@@ -31,7 +31,7 @@ button:disabled{opacity:.55;cursor:default}
 button:hover:not(:disabled){color:var(--brand)}
 svg{width:19px;height:19px;stroke-width:1.8;flex:none}
 button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.layout{display:flex;height:100dvh;overflow:hidden}
+.layout{position:relative;display:flex;height:100dvh;overflow:hidden}
 .sidebar{display:flex;flex-direction:column;width:200px;background:var(--side);border-right:1px solid var(--line);padding:18px 12px 0;flex:none;z-index:5}
 .folded .sidebar,.scrim{display:none}
 .brand-row{display:flex;justify-content:space-between;align-items:center;padding:0 3px 0 7px;margin-bottom:19px}
@@ -263,8 +263,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .key-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .key-row input{flex:1;min-width:min(240px,100%)}
 .key-display{flex:1;min-width:min(240px,100%);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:calc(13.5px * var(--scale));min-height:41px;display:flex;align-items:center;overflow-wrap:anywhere;color:var(--ink)}
-.key-display.masked{letter-spacing:.16em;color:var(--dim)}
-.key-display code{font-family:Consolas,monospace;word-break:break-all;white-space:pre-wrap}
 .key-row .chip{flex:none}
 .status-line{font-size:calc(13px * var(--scale));margin:0;line-height:1.7;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--dim)}
 .status-line.ok{color:#0f766e;background:color-mix(in srgb,#10b981 10%,var(--paper));border-color:color-mix(in srgb,#10b981 30%,var(--line))}
@@ -413,7 +411,16 @@ svg.course-crumb{width:14px}
 .work-status button:first-child{margin-right:auto}
 .work-status button:hover{color:var(--brand-ink)}
 .work-status svg{display:inline-block;vertical-align:middle;margin-right:5px;width:13px;height:13px}
-.sidebar .course-tree{min-height:88px}
+@media(max-height:570px){
+  .sidebar .course-tree{flex:none;overflow:visible;padding-bottom:8px}
+  .home{padding-bottom:12px}
+  .home .desk{padding-block:12px}
+  .greeting{margin-bottom:14px}
+  .greeting img{width:36px}
+  .shortcuts{margin-top:12px}
+  .resume{margin-top:18px}
+  .resume-list button{padding-block:9px}
+}
 @media(max-width:800px){
   .course-crumb,.work-status button:last-child{display:none}
   .work-status{padding:0 12px;gap:6px;height:26px}

@@ -8,7 +8,7 @@ from runtime_errors import UserError
 
 COMMANDS = (
     "word", "ppt", "excel", "pdf", "lesson", "lecture", "quiz",
-    "knowledge", "grade", "search",
+    "knowledge", "grade", "mark", "search",
 )
 STRICT_RE = re.compile(
     r"(?:根据|依据|按照|参考|结合|从)\s*(?:这份|上传的)?(?:教材|课本|课件|讲义|资料|文档|材料|知识库|附件)"
@@ -22,7 +22,7 @@ GENERATE_ACTION_RE = re.compile(
 )
 GENERATE_OBJECT_RE = re.compile(
     r"(?:教案|讲义|试卷|知识点|word|docx|ppt|pptx|幻灯片|课件|excel|xlsx|表格|"
-    r"成绩表|成绩统计|pdf|文档|教学设计|周测|试题|小测|选择题|判断题|简答题|出题|出卷)",
+    r"成绩表|成绩统计|pdf|文档|教学设计|周测|试题|小测|选择题|判断题|简答题|填空题|计算题|证明题|大题|出题|出卷)",
     re.I,
 )
 WORD_KINDS = ("教案", "讲义", "试卷", "知识点")
@@ -75,7 +75,7 @@ def strip_topic(text: str) -> str:
 def infer_word_kind(text: str) -> str:
     if "教学设计" in text:
         return "教案"
-    if re.search(r"周测|试卷|试题|测验|出卷|出题|选择题|判断题|简答题", text) and not re.search(r"教案|讲义", text):
+    if re.search(r"周测|试卷|试题|测验|出卷|出题|选择题|判断题|简答题|填空题|计算题|证明题|大题", text) and not re.search(r"教案|讲义", text):
         return "试卷"
     for kind in WORD_KINDS:
         if kind in text:

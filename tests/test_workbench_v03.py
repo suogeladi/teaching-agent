@@ -14,7 +14,7 @@ import config
 from config import load_settings
 
 
-def test_settings_reveal_and_clear_scope(tmp_path, monkeypatch):
+def test_settings_write_only_and_clear_scope(tmp_path, monkeypatch):
     root = tmp_path / "root"
     (root / "web" / "dist").mkdir(parents=True)
     (root / "outputs").mkdir()
@@ -46,9 +46,17 @@ def test_settings_reveal_and_clear_scope(tmp_path, monkeypatch):
     assert settings["key_configured"] is True
     assert "env-secret-for-test" not in settings_response.text
     assert settings_response.headers.get("cache-control") == "no-store"
-    assert client.post("/api/settings/api-key/reveal").status_code == 403
+    payload = {"provider": "custom", "base_url": "https://env.example.invalid/v1", "model": "m"}
+    saved = client.post("/api/settings/save", headers=header, json={**payload, "api_key": "new-test-secret"})
+    for response in (saved, client.get("/api/settings"), client.post("/api/settings/save", headers=header, json=payload)):
+        assert response.status_code == 200 and response.json()["key_configured"]
+        assert "new-test-secret" not in response.text
+        assert "api_key" not in response.json()
+    effective, _ = workbench.web_settings.effective_chat_settings(baseline, workbench.settings_file)
+    assert effective.openai_api_key == "new-test-secret"
     reveal = client.post("/api/settings/api-key/reveal", headers=header)
-    assert reveal.json() == {"api_key": "env-secret-for-test"}
+    assert reveal.status_code in (404, 405)
+    assert "new-test-secret" not in reveal.text
     assert reveal.headers.get("cache-control") == "no-store"
 
     exported = client.post(
@@ -64,6 +72,7 @@ def test_settings_reveal_and_clear_scope(tmp_path, monkeypatch):
         },
     ).json()
     assert "env-secret-for-test" not in json.dumps(exported)
+    assert "new-test-secret" not in json.dumps(exported)
 
     workbench.save("chat", "会话", [], "chat-test")
     workbench.save("doc", "文档", "正文", "doc-test")

@@ -11,12 +11,15 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
-from generator.text_extract import extract_text
+from generator.text_extract import IMAGE_TYPES, checked_text, extract_text
 from generator.validation import validate_file
 from generator.workspace import temp_dir
 from runtime_errors import UserError
 
 ALLOWED_EXTENSIONS: dict[str, str] = {
+    "jpg": "image/jpeg",
+    "jpeg": "image/jpeg",
+    "png": "image/png",
     "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     "pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
     "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -28,7 +31,6 @@ ALLOWED_EXTENSIONS: dict[str, str] = {
 UPLOAD_EXTENSIONS = set(ALLOWED_EXTENSIONS)
 MAX_UPLOAD_SIZE = 20 * 1024 * 1024
 MAX_OUTPUT_SIZE = 80 * 1024 * 1024
-MAX_TEXT_CHARS = 200_000
 RESERVED_NAMES = {
     "CON", "PRN", "AUX", "NUL",
     *(f"COM{i}" for i in range(1, 10)),
@@ -179,7 +181,7 @@ class ArtifactStore:
             staging.unlink(missing_ok=True)
             raise
         created = int(time.time() * 1000)
-        text_value = (text or "")[:MAX_TEXT_CHARS]
+        text_value = text or ""
         meta_value = json.dumps(meta or {}, ensure_ascii=False)
         with self._database() as db:
             db.execute(
@@ -192,7 +194,7 @@ class ArtifactStore:
 
     def list_files(self, *, chat: str | None = None, space: str | None = None,
                    role: str | None = None, limit: int = 200) -> list[dict]:
-        query = "SELECT * FROM files WHERE 1=1"
+        query = "SELECT id,chat,space,name,ext,mime,size,created,meta,role FROM files WHERE 1=1"
         params: list = []
         if chat is not None:
             query += " AND chat=?"
@@ -270,18 +272,18 @@ class ArtifactStore:
             raise UserError("请选择带正确扩展名的课程资料或成绩表。")
         ext = name.rsplit(".", 1)[-1].lower()
         if ext not in UPLOAD_EXTENSIONS:
-            raise UserError("仅支持 DOCX、PPTX、XLSX、PDF、TXT、MD、CSV 文件。")
+            raise UserError("仅支持 JPG、JPEG、PNG、DOCX、PPTX、XLSX、PDF、TXT、MD、CSV 文件。")
         if not data or len(data) > MAX_UPLOAD_SIZE:
             raise UserError("请选择非空且小于 20 MB 的文件。")
-        if ext in {"docx", "pptx", "xlsx", "pdf"}:
+        if ext in {"docx", "pptx", "xlsx", "pdf"} | IMAGE_TYPES:
             with temp_dir(self.work, "upload-") as folder:
                 temp = Path(folder) / f"upload.{ext}"
                 temp.write_bytes(data)
-                validate_file(temp, ext)
-                try:
-                    text = extract_text(temp, ext)
-                except UserError:
-                    text = ""
+                if ext not in IMAGE_TYPES:
+                    validate_file(temp, ext)
+                text = extract_text(temp, ext)
+                if not text.strip() and ext in IMAGE_TYPES | {"pdf"}:
+                    raise UserError("未识别到可读文字，请上传更清晰的图片或扫描件。")
         else:
             try:
                 text = data.decode("utf-8-sig")
@@ -289,5 +291,4 @@ class ArtifactStore:
                 raise UserError("文本文件须为 UTF-8 编码。") from exc
             if "\x00" in text:
                 raise UserError("文件格式与扩展名不符，已拒绝读取。")
-            text = text[:MAX_TEXT_CHARS]
-        return ext, text
+        return ext, checked_text(text)

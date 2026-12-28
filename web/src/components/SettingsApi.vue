@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
-import { Check, Eye, EyeOff, LoaderCircle, Pencil, RefreshCw, Save, ServerCog, Wifi } from 'lucide-vue-next'
+import { Check, LoaderCircle, Pencil, RefreshCw, Save, ServerCog, Wifi } from 'lucide-vue-next'
 import { api } from '../api'
 import { t } from '../i18n'
 import { chatSettings, providerBaseUrl, refreshChatSettings } from '../settings'
@@ -18,9 +18,6 @@ const loadingError = ref('')
 const form = reactive({ provider: 'openai', base_url: '', model: '', api_key: '' })
 const initial = reactive({ provider: 'openai', base_url: '', model: '' })
 const keyEditing = ref(false)
-const keyVisible = ref(false)
-const revealedKey = ref('')
-const revealing = ref(false)
 
 const models = ref<string[]>([])
 const modelsState = ref<'idle' | 'loading' | 'ok' | 'empty' | 'error'>('idle')
@@ -84,8 +81,6 @@ function syncFromStore() {
   initial.base_url = form.base_url
   initial.model = form.model
   keyEditing.value = false
-  keyVisible.value = false
-  revealedKey.value = ''
   resetProbeStatus()
 }
 
@@ -102,11 +97,6 @@ async function load() {
   }
 }
 
-function clearRevealed() {
-  keyVisible.value = false
-  revealedKey.value = ''
-}
-
 function onProviderChange() {
   if (form.provider === 'custom') {
     form.base_url = ''
@@ -115,39 +105,16 @@ function onProviderChange() {
   }
   form.api_key = ''
   keyEditing.value = false
-  clearRevealed()
   resetProbeStatus()
 }
 
 function onBaseUrlInput() {
   form.api_key = ''
   keyEditing.value = false
-  clearRevealed()
   resetProbeStatus()
 }
 
-async function revealKey() {
-  if (!showConfiguredKey.value || revealing.value) return
-  revealing.value = true
-  try {
-    const result = await api('settings/api-key/reveal', {})
-    if (!showConfiguredKey.value || keyEditing.value) return
-    revealedKey.value = typeof result.api_key === 'string' ? result.api_key : ''
-    keyVisible.value = !!revealedKey.value
-    if (!revealedKey.value) emit('error', t('settings.api.keyRevealFailed'))
-  } catch (error) {
-    emit('error', t('settings.api.keyRevealFailed') + ' ' + errorMessage(error))
-  } finally {
-    revealing.value = false
-  }
-}
-
-function hideKey() {
-  clearRevealed()
-}
-
 function editKey() {
-  clearRevealed()
   form.api_key = ''
   keyEditing.value = true
   saveState.value = 'idle'
@@ -157,7 +124,6 @@ function editKey() {
 function cancelEditKey() {
   form.api_key = ''
   keyEditing.value = false
-  keyVisible.value = false
   resetActionResult()
 }
 
@@ -258,7 +224,6 @@ async function save() {
     initial.base_url = chatSettings.base_url
     initial.model = chatSettings.model
     keyEditing.value = false
-    clearRevealed()
     testState.value = 'idle'
     testMessage.value = ''
     saveState.value = 'ok'
@@ -315,16 +280,12 @@ onMounted(load)
           <div class="key-row">
             <input
               v-model="form.api_key"
-              :type="keyVisible ? 'text' : 'password'"
+              type="password"
               :placeholder="t('settings.api.keyPlaceholder')"
               maxlength="10000"
               autocomplete="new-password"
               spellcheck="false"
             >
-            <button type="button" class="chip" @click="keyVisible = !keyVisible">
-              <EyeOff v-if="keyVisible" /><Eye v-else />
-              {{ keyVisible ? t('settings.api.keyHide') : t('settings.api.keyView') }}
-            </button>
             <button v-if="keyEditing" type="button" class="chip" @click="cancelEditKey">{{ t('settings.api.keyCancelEdit') }}</button>
           </div>
           <p v-if="isKeylessOllama" class="hint">{{ t('settings.api.localKeyless') }}</p>
@@ -332,18 +293,8 @@ onMounted(load)
         </template>
         <template v-else>
           <div class="key-row">
-            <div class="key-display" :class="{ masked: !keyVisible }">
-              <code v-if="keyVisible && revealedKey">{{ revealedKey }}</code>
-              <span v-else-if="showConfiguredKey">{{ chatSettings.key_masked || '••••••••' }}</span>
-              <span v-else>{{ t('settings.api.keyNotConfigured') }}</span>
-            </div>
-            <template v-if="showConfiguredKey">
-              <button v-if="!keyVisible" type="button" class="chip" :disabled="revealing" @click="revealKey">
-                <LoaderCircle v-if="revealing" class="spin" /><Eye v-else />{{ t('settings.api.keyView') }}
-              </button>
-              <button v-else type="button" class="chip" @click="hideKey"><EyeOff />{{ t('settings.api.keyHide') }}</button>
-              <button v-if="!keyVisible" type="button" class="chip" @click="editKey"><Pencil />{{ t('settings.api.keyEdit') }}</button>
-            </template>
+            <div class="key-display">{{ t('settings.api.keyConfigured') }}</div>
+            <button type="button" class="chip" @click="editKey"><Pencil />{{ t('settings.api.keyEdit') }}</button>
           </div>
           <p v-if="isKeylessOllama" class="hint">{{ t('settings.api.localKeyless') }}</p>
           <p v-else class="hint">{{ t('settings.api.keyKeepHint') }}</p>

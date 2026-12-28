@@ -33,7 +33,7 @@ class ToolSpec:
     args_model: type[BaseModel]
     handler: Callable[[BaseModel, Callable[[str], Awaitable[None]] | None], Awaitable[ToolResult]]
     timeout: float = 30.0
-    max_calls: int = 2
+    max_calls: int = 6
     source: str = "builtin"
 
 
@@ -47,7 +47,7 @@ def validation_message(exc: ValidationError) -> str:
 
 
 class ToolRegistry:
-    def __init__(self, *, max_total_calls: int = 4, max_steps: int = 6,
+    def __init__(self, *, max_total_calls: int = 12, max_steps: int = 18,
                  stop_event: asyncio.Event | None = None):
         self.tools: dict[str, ToolSpec] = {}
         self.max_total_calls = max_total_calls

@@ -174,7 +174,7 @@ function test() {
       <template v-else>
         <label class="drop" @dragover.prevent @drop.prevent="!working && (file = $event.dataTransfer?.files?.[0])">
           <UploadCloud />{{ file?.name || t('library.drop') }}<small>{{ t('library.formats') }}</small>
-          <input hidden type="file" accept=".pdf,.docx,.txt,.md" :disabled="!!working" @change="file = ($event.target as HTMLInputElement).files?.[0]">
+          <input hidden type="file" accept=".pdf,.docx,.txt,.md,.jpg,.jpeg,.png" :disabled="!!working" @change="file = ($event.target as HTMLInputElement).files?.[0]">
         </label>
         <div class="line wrap">
           <label>{{ t('library.sliceLength') }}<input type="number" v-model.number="size" :disabled="!!working"></label>

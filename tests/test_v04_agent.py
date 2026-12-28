@@ -79,6 +79,7 @@ class FakeStreamBound:
         self.model = model
 
     async def astream(self, messages):
+        self.model.messages = messages
         item = self.model.next()
         if isinstance(item, Exception):
             raise item
@@ -200,7 +201,8 @@ def lesson_response(n):
 
 def exam_response(kind, n, start=0):
     return json.dumps({"questions": [
-        dict(stem=f"{kind}示例{i}", options=["甲","乙","丙","丁"] if kind=="单选" else [],
+        dict(stem=f"{kind}示例{i}" + ("____" if kind == "填空" else ""),
+             options=["甲","乙","丙","丁"] if kind=="单选" else [],
              answer={"单选":"B","判断":"正确"}.get(kind,"示例答案"), explanation="解析内容", sources=[1])
         for i in range(start, start+n)]}, ensure_ascii=False)
 
@@ -267,6 +269,51 @@ def test_sync_vectors_and_semantic_sources_in_chat(monkeypatch, tmp_path):
     assert ref["retrieval"] == "semantic" and ref["semantic_score"] == 0.78
 
 
+def test_personal_skills_and_selection(monkeypatch, tmp_path):
+    model = FakeModel(["已启发", "已手选", "普通回答"])
+    _, client, store, _ = _patch_workbench(monkeypatch, tmp_path, model, FakeMCP())
+    client.headers["X-Teaching"] = "local"
+    skill = dict(name="启发式", description="课堂引导", triggers="给提示，试卷", body="先询问思路")
+    assert client.post("/api/skills", json=skill).is_success
+    assert not client.post("/api/skills", json=skill).is_success
+    assert not client.post("/api/skills", json={**skill, "name": "../escape"}).is_success
+    assert not client.delete("/api/skills/exam").is_success
+    path = store / "skills" / "启发式" / "SKILL.md"
+    assert "先询问思路" in path.read_text(encoding="utf-8")
+    assert client.put("/api/skills/启发式", json={**skill, "body": "每次只问一个问题"}).is_success
+    events = _chat(client, {"question": "这张试卷请给提示"})
+    assert events[0]["skill"] == "启发式"
+    assert "每次只问一个问题" in model.messages[-1].content
+    question = "/skill lecture 给提示"
+    chat_id, errors = _result(_chat(client, {"question": question}))
+    assert not errors
+    turn = client.get(f"/api/item/{chat_id}").json()["content"][-1]
+    assert turn["question"] == question and turn["skill"] == "lecture"
+    assert "每次只问一个问题" not in model.messages[-1].content
+    assert client.put("/api/extensions/skill/启发式", json={"enabled": False}).is_success
+    assert _result(_chat(client, {"question": "/skill 启发式 你好"}))[1]
+    assert _result(_chat(client, {"question": "给提示"}))[0]
+    assert model.messages[-1].content == "给提示"
+    assert client.delete("/api/skills/启发式").is_success and not path.exists()
+
+
+def test_disabled_plugins_block_shortcuts_and_tool_calls(monkeypatch, tmp_path):
+    model, mcp = FakeModel(["你好"]), FakeMCP()
+    _, client, _, _ = _patch_workbench(monkeypatch, tmp_path, model, mcp)
+    client.headers["X-Teaching"] = "local"
+    for name in ("calculate_grade", "search_knowledge", "generate_ppt"):
+        assert client.put("/api/extensions/plugin/" + name, json={"enabled": False}).is_success
+    assert not client.post("/api/tool/calculate_grade", json={"usual": 50, "final": 80}).is_success
+    for question in ("/grade 50 80", "/search Python", "/knowledge 列表", "/ppt 列表"):
+        assert "停用" in _result(_chat(client, {"question": question}))[1][0]
+    assert _result(_chat(client, {"question": "你好"}))[0]
+    names = {tool["function"]["name"] for tool in model.bind_tools_schemas}
+    assert names == {"ask_knowledge", "generate_word", "generate_excel", "generate_pdf"}
+    assert not mcp.calls
+    assert client.put("/api/extensions/plugin/calculate_grade", json={"enabled": True}).is_success
+    assert _result(_chat(client, {"question": "/grade 50 80"}))[0]
+
+
 def test_normal_chat_answers_directly_without_tool_calls(monkeypatch, tmp_path):
     fake_mcp = FakeMCP()
     fake_model = FakeModel([{"content": "面向对象是把数据和操作封装在对象中。"}])
@@ -304,6 +351,70 @@ def test_textbook_answer_cites_sources_and_no_hit_is_explicit(monkeypatch, tmp_p
     assert "未找到" in saved2["text"] or "不足" in saved2["text"]
     assert saved2["refs"] == []
     assert fake_model.index == used
+
+
+def test_long_attachment_keyword_and_followup_page(monkeypatch, tmp_path):
+    model = FakeModel(["海棠", "白桦"])
+    app, client, _, _ = _patch_workbench(monkeypatch, tmp_path, model, FakeMCP())
+    pages = ["普通练习。" * 520] * 100
+    pages[83] = "课程暗号是海棠。"
+    pages[91] = "代号是白桦。"
+    client.headers["X-Teaching"] = "local"
+    response = client.post("/api/attach", files={"file": ("lesson.txt", "\f".join(pages).encode())})
+    fid = response.json()["id"]
+    assert len(app.artifacts.require(fid)["text"]) > 200000
+    key, errors = _result(_chat(client, {"question": "课程暗号是什么？", "attachments": [fid]}))
+    assert key and not errors and "海棠" in model.messages[0].content
+    assert client.get("/api/item/" + key).json()["content"][0]["refs"][0]["page"] == 84
+    assert _result(_chat(client, {"question": "第92页呢？", "chat": key}))[0]
+    assert "白桦" in model.messages[0].content and "海棠" not in model.messages[0].content
+    assert _result(_chat(client, {"question": "第101页呢？", "chat": key}))[1]
+    key, errors = _result(_chat(client, {"question": "/search 陨石", "chat": key, "attachments": [fid]}))
+    assert key and not errors
+    turn = client.get("/api/item/" + key).json()["content"][-1]
+    assert not turn["refs"] and "未检索到" in turn["text"]
+
+
+def test_lesson_uses_attachment_without_default_base(monkeypatch, tmp_path):
+    mcp = FakeMCP()
+    _, client, _, _ = _patch_workbench(monkeypatch, tmp_path, FakeModel([lesson_response(4)]), mcp)
+    client.headers["X-Teaching"] = "local"
+    upload = client.post("/api/attach", files={"file": ("list.txt", b"Python list: append, extend")})
+    key, errors = _result(_chat(client, {"question": "/lesson Python 列表", "attachments": [upload.json()["id"]]}))
+    assert key and not errors and not mcp.calls
+    turn, = client.get("/api/item/" + key).json()["content"]
+    assert turn["refs"][0]["source"] == "list.txt" and turn["files"][-1]["ext"] == "docx"
+
+
+def test_ocr_images_and_scanned_pdf(monkeypatch, tmp_path):
+    from PIL import Image, ImageDraw, ImageFont
+    from pypdf import PdfWriter
+    from examples.day3 import load_file
+    app, client, _, _ = _patch_workbench(monkeypatch, tmp_path, FakeModel([]), FakeMCP())
+    client.headers["X-Teaching"] = "local"
+    image = Image.new("RGB", (720, 180), "white")
+    ImageDraw.Draw(image).text((50, 45), "Course 2026", font=ImageFont.load_default(size=64), fill="black")
+    for ext in ("jpg", "png"):
+        path = tmp_path / ("course." + ext)
+        image.save(path)
+        result = client.post("/api/attach", files={"file": (path.name, path.read_bytes())})
+        assert "2026" in app.artifacts.require(result.json()["id"])["text"]
+    assert not client.post("/api/attach", files={"file": ("fake.png", b"not an image")}).is_success
+    scan = tmp_path / "scan.pdf"
+    image.save(scan)
+    writer = PdfWriter()
+    for _ in range(80):
+        writer.add_blank_page(width=200, height=200)
+    writer.append(scan)
+    book = tmp_path / "book.pdf"
+    writer.write(book)
+    doc, = load_file(book)
+    assert doc.metadata["page"] == 81 and "2026" in doc.page_content
+    upload = client.post("/api/attach", files={"file": (book.name, book.read_bytes())})
+    key, errors = _result(_chat(client, {"question": "/search 第81页", "attachments": [upload.json()["id"]]}))
+    assert key and not errors
+    hit, = client.get("/api/item/" + key).json()["content"][0]["refs"]
+    assert hit["page"] == 81 and "2026" in hit["text"]
 
 
 def test_strict_answer_checks_citations_before_streaming(monkeypatch, tmp_path):
@@ -777,6 +888,39 @@ def test_tcp_exam_and_draft(monkeypatch, tmp_path):
     copy = client.post("/api/doc/"+uid+"/copy", headers=headers, json={"name":"副本","text":"修改后"}).json()
     assert client.get("/api/item/"+copy).json()["content"] == "修改后"
     assert client.get("/api/item/"+uid).json()["content"] == orig
+
+
+def test_discrete_math_exam_preserves_original_sections(monkeypatch, tmp_path):
+    from io import BytesIO
+    from docx import Document
+    from generator.teaching import plan
+
+    request = "生成一份试卷，要求，选择题5道总计15分，填空题五道总计十五分，大题七道70分"
+    topic = "离散数学综合测试卷（满分100分：一、选择题5道共15分；二、填空题5道共15分；三、计算与证明大题7道共70分）"
+    assert plan("试卷", topic).points == {"单选": 3, "填空": 3, "计算与证明大题": 10}
+    with pytest.raises(UserError):
+        plan("试卷", request + "，满分105分")
+    with pytest.raises(UserError):
+        plan("试卷", "5道选择题，每题3分，共16分")
+    with pytest.raises(UserError):
+        plan("试卷", "5道选择题，7道配对题")
+
+    model = FakeModel([_tool_call("generate_word", {"topic": topic, "kind": "试卷"}),
+                       exam_response("单选", 5), exam_response("填空", 5),
+                       exam_response("大题", 6), exam_response("大题", 1, 6), "完成"])
+    _, client, _, _ = _patch_workbench(monkeypatch, tmp_path, model, FakeMCP())
+    key, errors = _result(_chat(client, {"question": request}))
+    assert key and not errors
+    file, = client.get("/api/item/" + key).json()["content"][0]["files"]
+    doc = Document(BytesIO(_download(client, file["id"])))
+    lines = [p.text for p in doc.paragraphs]
+    assert "共 17 道" in lines[1] and "满分 100 分" in lines[1]
+    assert "一、单选题（5 道，每题 3 分，共 15 分）" in lines
+    assert "二、填空题（5 道，每题 3 分，共 15 分）" in lines
+    assert "三、大题（7 道，每题 10 分，共 70 分）" in lines
+    split = lines.index("参考答案")
+    for section in (lines[:split], lines[split:]):
+        assert [x.split("　")[0] for x in section if x.startswith("第 ")] == [f"第 {i} 题" for i in range(1, 18)]
 
 
 def test_teaching_plan_and_validation():

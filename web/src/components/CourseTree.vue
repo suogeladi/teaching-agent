@@ -119,7 +119,8 @@ async function confirm(){
 .space-head button,.folder button,.leaf button,.first-chat{padding:5px;min-width:0;border-radius:6px}
 .space-head svg,.course-tree svg{width:15px;height:15px}
 .course-tree{border:0;margin:0;scrollbar-width:thin}
-.folder,.leaf{min-height:32px;border-radius:7px;font-size:.94rem}
+/* 隐藏的操作按钮以当前行为定位范围，避免长列表撑高整个页面。 */
+.folder,.leaf{position:relative;min-height:32px;border-radius:7px;font-size:.94rem}
 .folder{font-weight:550}
 .folder.selected{color:var(--brand-ink)}
 .folder button:first-child,.leaf button:first-child{flex:1;justify-content:flex-start;gap:6px}

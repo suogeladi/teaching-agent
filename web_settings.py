@@ -26,7 +26,6 @@ from runtime_errors import UserError
 APP_NAME = "知课 AI"
 APP_VERSION = "0.4.0"
 CONFIG_VERSION = 1
-KEY_MASK = "••••••••"
 MODEL_CACHE_TTL = 300.0
 
 PROVIDERS: dict[str, dict[str, Any]] = {
@@ -290,14 +289,7 @@ def effective_chat_settings(
 
 def settings_payload(baseline: Settings, path: Path | None = None) -> dict[str, Any]:
     _, meta = effective_chat_settings(baseline, path)
-    meta = dict(meta)
-    meta["key_masked"] = KEY_MASK if meta["key_configured"] else ""
     return meta
-
-
-def reveal_api_key(baseline: Settings, path: Path | None = None) -> str | None:
-    _, _, _, key, _, _ = _resolve(baseline, path)
-    return key
 
 
 def _next_key_state(

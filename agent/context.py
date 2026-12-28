@@ -40,6 +40,13 @@ class AgentContext:
     reference_items: list[dict] = field(default_factory=list)
     attachments: list[dict] = field(default_factory=list)
     extra_chunks: list[dict] = field(default_factory=list)
+    skills: dict[str, dict] = field(default_factory=dict)
+    skill_instructions: str = ""
+    disabled_tools: set[str] = field(default_factory=set)
+
+    def require_tool(self, name: str):
+        if name in self.disabled_tools:
+            raise UserError(f"插件 {name} 已停用，请在工具中心启用后重试。")
 
     def make_model(self):
         if self.model_factory is not None:

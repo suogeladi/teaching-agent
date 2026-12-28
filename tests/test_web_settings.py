@@ -179,7 +179,6 @@ def test_cross_address_does_not_reuse_old_key_and_cache_avoids_repeat(tmp_path):
             {"provider": "custom", "base_url": base_b, "model": "m-b"}, env, path,
         )
         assert saved["key_configured"] is False
-        assert web_settings.reveal_api_key(env, path) is None
         effective, _ = web_settings.effective_chat_settings(env, path)
         assert effective.openai_base_url == base_b
         assert effective.openai_api_key is None
@@ -264,7 +263,6 @@ def test_export_whitelist_and_import_validation_key_binding(tmp_path):
     assert info["keyWillBeCleared"] is True
     cleared = web_settings.import_config(changed, env, path)
     assert cleared["key_configured"] is False
-    assert web_settings.reveal_api_key(env, path) is None
 
     invalid_cases = []
     bad_key = json.loads(exported_text)

@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import json
 import re
+from contextlib import nullcontext
 from pathlib import Path
 from typing import Literal
 
@@ -18,7 +19,7 @@ from examples.day6 import generate as day6_generate
 from examples.day6 import read_skills
 from generator.excel import generate_from_source, generate_from_spec
 from generator.pdf import convert_to_pdf
-from generator.teaching import compose
+from generator.teaching import COUNTS, compose, exam_topic
 from generator.ppt import build_pptx, compose_plan
 from generator.validation import validate_docx, validate_pptx, validate_xlsx
 from generator.workspace import temp_dir
@@ -105,7 +106,7 @@ def _model_text(response) -> str:
 
 async def _invoke_text(ctx: AgentContext, model, system: str, human: str) -> str:
     ctx.check_stop()
-    response = await model.ainvoke([SystemMessage(content=system), HumanMessage(content=human)])
+    response = await model.ainvoke([SystemMessage(content=system), HumanMessage(content=ctx.skill_instructions + human)])
     ctx.check_stop()
     text = _model_text(response)
     if not text:
@@ -160,6 +161,7 @@ def normalize_chunks(result) -> list[dict]:
 
 
 async def search_chunks(ctx: AgentContext, question: str) -> list[dict]:
+    ctx.require_tool("search_knowledge")
     ctx.check_stop()
     async with ctx.connect(ctx.base) as session:
         result = await ctx.mcp_call(session, "search_knowledge", {"question": question})
@@ -286,34 +288,51 @@ async def _generate_word_markdown(ctx: AgentContext, *, kind: str, topic: str, l
         if ctx.strict_requested:
             validate_citations(markdown, chunks)
         return markdown
+    # 只选了附件时，直接用本轮选段，避免混入默认知识库的内容。
+    use_base = not ctx.extra_chunks or any(item["type"] == "base" for item in ctx.reference_items)
+    if use_base:
+        ctx.require_tool("search_knowledge")
+    connection = ctx.connect(ctx.base) if use_base else nullcontext()
     if kind == "知识点":
+        if not ctx.skills.get("key-points", {}).get("enabled", True):
+            raise UserError("请先在技能中心启用内置的 key-points 技能。")
         await _stage(ctx, progress, "提取知识点")
-        async with ctx.connect(ctx.base) as session:
-            text = await day6_generate(session, read_skills()["key-points"], topic,
-                                       model=model, tool_caller=ctx.mcp_call)
+        async with connection as session:
+            text = await day6_generate(
+                session, read_skills()["key-points"], topic, model=model,
+                tool_caller=ctx.mcp_call, instructions=ctx.skill_instructions,
+                extra_chunks=ctx.extra_chunks,
+            )
         if text == FALLBACK:
             raise UserError(FALLBACK + " 请补充教材资料后重试。")
         if not sources:
             text = text.split("\n## 参考片段")[0]
         return text
-    await _stage(ctx, progress, "连接教学服务")
-    await _stage(ctx, progress, "检索课程资料")
+    if use_base:
+        await _stage(ctx, progress, "检索课程资料")
 
     async def pipeline_progress(message: str) -> None:
         await _stage(ctx, progress, message)
 
-    async with ctx.connect(ctx.base) as session:
+    async with connection as session:
         return await compose(
             session, topic=topic, kind=kind, count=count, requirements=ctx.question,
             course=course or ctx.space_name, level=level, progress=pipeline_progress,
             include_sources=sources, practice=practice, model=model, strict=ctx.strict_requested,
             caller=ctx.mcp_call, extra_chunks=ctx.extra_chunks, on_refs=ctx.add_refs,
+            instructions=ctx.skill_instructions,
         )
 
 
-async def _word_handler(ctx: AgentContext, args: WordArgs, progress) -> ToolResult:
-    if args.kind == "通用文档" and not args.content:
+def _prepare_document(ctx: AgentContext, args: WordArgs | PdfArgs) -> None:
+    if args.kind == "通用文档" and (not args.content or COUNTS.search(ctx.question)):
         args.kind = infer_word_kind(ctx.question)
+    if args.kind == "试卷" and COUNTS.search(ctx.question):
+        args.topic = exam_topic(args.topic)
+
+
+async def _word_handler(ctx: AgentContext, args: WordArgs, progress) -> ToolResult:
+    _prepare_document(ctx, args)
     await _stage(ctx, progress, "准备生成 Word 文档")
     markdown = await _generate_word_markdown(
         ctx, kind=args.kind, topic=args.topic, level=args.level, course=args.course,
@@ -492,8 +511,6 @@ async def _pdf_handler(ctx: AgentContext, args: PdfArgs, progress) -> ToolResult
         topic = args.topic.strip()
         if not topic:
             raise UserError("请提供 PDF 主题，或指定要转换为 PDF 的已有文档。")
-        if args.kind == "通用文档" and not args.content:
-            args.kind = infer_word_kind(ctx.question)
         await _stage(ctx, progress, "准备 PDF 文档内容")
         markdown = await _generate_word_markdown(
             ctx, kind=args.kind, topic=topic, level=args.level, course=args.course,
@@ -522,56 +539,58 @@ async def _pdf_handler(ctx: AgentContext, args: PdfArgs, progress) -> ToolResult
 
 
 async def build_registry(ctx: AgentContext) -> ToolRegistry:
-    registry = ToolRegistry(max_total_calls=4, max_steps=6, stop_event=ctx.stop_event)
-    discovered = await discover_mcp(ctx)
+    registry = ToolRegistry(stop_event=ctx.stop_event)
+    discovered = await discover_mcp(ctx) if set(MCP_WHITELIST) - ctx.disabled_tools else []
     for name, description in discovered:
         if name == "search_knowledge":
             registry.register(ToolSpec(
                 name=name, description=description or "检索课程资料原文及来源，不生成回答。",
                 args_model=QuestionArgs,
                 handler=lambda args, progress, ctx=ctx: _search_handler(ctx, args, progress),
-                timeout=25.0, max_calls=2, source="mcp",
+                timeout=25.0, max_calls=6, source="mcp",
             ))
         elif name == "ask_knowledge":
             registry.register(ToolSpec(
                 name=name, description=description or "根据课程知识库回答学习问题。",
                 args_model=QuestionArgs,
                 handler=lambda args, progress, ctx=ctx: _ask_handler(ctx, args, progress),
-                timeout=45.0, max_calls=1, source="mcp",
+                timeout=45.0, max_calls=3, source="mcp",
             ))
         elif name == "calculate_grade":
             registry.register(ToolSpec(
                 name=name, description=description or "计算总成绩，平时占 30%，期末占 70%。",
                 args_model=GradeArgs,
                 handler=lambda args, progress, ctx=ctx: _grade_handler(ctx, args, progress),
-                timeout=20.0, max_calls=2, source="mcp",
+                timeout=20.0, max_calls=6, source="mcp",
             ))
     registry.register(ToolSpec(
         name="generate_word",
         description="生成可编辑 Word 文档（DOCX）。教学材料可选教案、讲义、试卷、知识点，通用文档可选通用文档；默认教学文档使用 Word。",
         args_model=WordArgs,
         handler=lambda args, progress, ctx=ctx: _word_handler(ctx, args, progress),
-        timeout=600.0, max_calls=1, source="builtin",
+        timeout=600.0, max_calls=3, source="builtin",
     ))
     registry.register(ToolSpec(
         name="generate_ppt",
         description="根据主题、页数和教材资料生成统一版式、可编辑的 PowerPoint 幻灯片（PPTX）。",
         args_model=PptArgs,
         handler=lambda args, progress, ctx=ctx: _ppt_handler(ctx, args, progress),
-        timeout=150.0, max_calls=1, source="builtin",
+        timeout=150.0, max_calls=3, source="builtin",
     ))
     registry.register(ToolSpec(
         name="generate_excel",
         description="生成可编辑 Excel（XLSX），含公式、样式和成绩统计；也可传 file_id 读取已上传的成绩表。",
         args_model=ExcelArgs,
         handler=lambda args, progress, ctx=ctx: _excel_handler(ctx, args, progress),
-        timeout=120.0, max_calls=1, source="builtin",
+        timeout=120.0, max_calls=3, source="builtin",
     ))
     registry.register(ToolSpec(
         name="generate_pdf",
         description="生成 PDF 文档，或把已有 DOCX/PPTX/XLSX 文件（传 source_file_id）转换为 PDF。",
         args_model=PdfArgs,
         handler=lambda args, progress, ctx=ctx: _pdf_handler(ctx, args, progress),
-        timeout=600.0, max_calls=1, source="builtin",
+        timeout=600.0, max_calls=3, source="builtin",
     ))
+    for name in ctx.disabled_tools:
+        registry.tools.pop(name, None)
     return registry
